@@ -145,6 +145,31 @@
     [hidden] {
       display: none !important;
     }
+
+    /* Company logos */
+    .company-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .company-logo {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(220px, 100%);
+      max-height: 65px;
+      object-fit: contain;
+    }
+
+    /* Dark background for Bergen's white logo */
+    .company-logo-white {
+      background: #0b192e;
+      padding: 10px;
+      border-radius: 6px;
+    }
   </style>
 </head>
 
@@ -176,6 +201,12 @@
 
     <!-- MATRIX SECURITY GROUP -->
     <article class="card">
+      <div class="company-logos">
+        <img class="company-logo"
+             src="logos/matrix.png"
+             alt="Matrix Security">
+      </div>
+
       <h2>Monitoring Intelligence Centre Operator</h2>
 
       <p>
@@ -221,6 +252,16 @@
 
     <!-- ROLLS-ROYCE / BERGEN ENGINES / LANGLEY HOLDINGS -->
     <article class="card">
+      <div class="company-logos">
+        <img class="company-logo company-logo-white"
+             src="logos/bergen.svg"
+             alt="Bergen Engines">
+
+        <img class="company-logo"
+             src="logos/rolls-royce.svg"
+             alt="Rolls-Royce">
+      </div>
+
       <h2>Senior Field Service Engineer</h2>
 
       <p>
@@ -333,6 +374,12 @@
 
     <!-- DANA ENGINEERS INTERNATIONAL -->
     <article class="card">
+      <div class="company-logos">
+        <img class="company-logo"
+             src="logos/dana-engineers.webp"
+             alt="Dana Engineers International Ltd">
+      </div>
+
       <h2>Service Engineer</h2>
 
       <p>
@@ -382,6 +429,12 @@
 
     <!-- AGGREKO -->
     <article class="card">
+      <div class="company-logos">
+        <img class="company-logo"
+             src="logos/aggreko.png"
+             alt="Aggreko">
+      </div>
+
       <h2>Senior Electrical Engineer</h2>
 
       <p>
