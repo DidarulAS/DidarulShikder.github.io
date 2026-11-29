@@ -71,71 +71,18 @@
 
     main {
       max-width: 950px;
-      padding-block: 48px 64px;
+      padding-block: 32px 48px;
     }
 
-    h1,
-    h2,
     h3 {
       color: #173b60;
-      line-height: 1.25;
-    }
-
-    h1 {
-      font-size: clamp(34px, 5vw, 46px);
-      margin: 0 0 12px;
-    }
-
-    h2 {
-      font-size: 23px;
-      margin: 0 0 14px;
-    }
-
-    h3 {
       font-size: 16px;
+      line-height: 1.25;
       margin: 0 0 6px;
     }
 
     p {
       margin: 0 0 14px;
-    }
-
-    .intro {
-      max-width: 760px;
-      color: #52657a;
-      font-size: 18px;
-      margin-bottom: 26px;
-    }
-
-    /* CORE EXPERTISE */
-
-    .overview {
-      border-left: 4px solid #1765b5;
-      padding-left: 16px;
-      margin-bottom: 30px;
-    }
-
-    .overview strong {
-      display: block;
-      color: #173b60;
-      margin-bottom: 4px;
-    }
-
-    .overview p {
-      color: #52657a;
-      margin: 0;
-    }
-
-    /* SECTION HEADING */
-
-    .section-heading {
-      margin-bottom: 16px;
-    }
-
-    .section-heading p {
-      color: #52657a;
-      font-size: 14px;
-      margin: 0;
     }
 
     /* EXPANDABLE SKILL CARDS */
@@ -284,48 +231,6 @@
       margin: 0;
     }
 
-    /* RELATED EXPERIENCE */
-
-    .related {
-      margin-top: 34px;
-      padding-top: 24px;
-      border-top: 1px solid #dce4ed;
-    }
-
-    .related p {
-      color: #52657a;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 10px 18px;
-      background: #1765b5;
-      border: 1px solid #1765b5;
-      border-radius: 7px;
-      color: white;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .button:hover {
-      background: #104f90;
-    }
-
-    .button.secondary {
-      background: white;
-      color: #1765b5;
-    }
-
-    .button.secondary:hover {
-      background: #e8f1fa;
-    }
-
     /* FOOTER */
 
     footer {
@@ -337,13 +242,12 @@
     /* MOBILE LAYOUT */
 
     @media (max-width: 650px) {
-
       nav strong {
         flex-basis: 100%;
       }
 
       main {
-        padding-block: 32px 45px;
+        padding-block: 20px 32px;
       }
 
       .skill-list summary {
@@ -371,7 +275,6 @@
     /* PRINT LAYOUT */
 
     @media print {
-
       body {
         background: white;
         color: black;
@@ -379,9 +282,7 @@
       }
 
       header,
-      footer,
-      .related,
-      .section-heading p {
+      footer {
         display: none;
       }
 
@@ -417,24 +318,19 @@
         padding: 10px 12px;
       }
 
-      h2,
       h3 {
         break-after: avoid;
       }
     }
-
   </style>
 </head>
 
 <body>
 
-  <!-- ======================================== -->
-  <!-- HEADER AND NAVIGATION                    -->
-  <!-- ======================================== -->
+  <!-- HEADER AND NAVIGATION -->
 
   <header>
     <nav aria-label="Main navigation">
-
       <strong>PROFESSIONAL PORTFOLIO</strong>
 
       <a href="index.html">Home</a>
@@ -445,588 +341,355 @@
       <a href="education.html">Education</a>
       <a href="index.html#documents">Documents</a>
       <a href="index.html#contact">Contact</a>
-
     </nav>
   </header>
 
-  <main>
+  <main aria-label="Technical Skills">
 
-    <!-- PAGE INTRODUCTION -->
+    <div class="skill-list">
 
-    <h1>Technical Skills</h1>
+      <!-- 1. AUTOMATION AND PLC -->
 
-    <p class="intro">
-      Electrical engineering experience across power generation,
-      industrial automation, electrical protection, commissioning
-      and technical fault diagnosis.
-    </p>
+      <details>
+        <summary>
+          <span class="summary-content">
+            <span class="skill-name">Automation &amp; PLC</span>
 
-    <!-- CORE EXPERTISE -->
+            <span class="skill-preview">
+              <span class="skill-tag">Siemens S7</span>
+              <span class="skill-tag">TIA Portal</span>
+              <span class="skill-tag">WinCC</span>
+              <span class="skill-tag">Allen-Bradley</span>
+              <span class="skill-tag">WAGO</span>
+            </span>
+          </span>
+        </summary>
 
-    <div class="overview">
+        <div class="detail-content">
+          <ul>
+            <li>
+              PLC configuration, programming, online diagnostics
+              and troubleshooting.
+            </li>
+            <li>
+              Control sequences, permissives, interlocks,
+              shutdown logic and alarm processing.
+            </li>
+            <li>
+              Digital and analogue I/O verification, signal
+              tracing and functional testing.
+            </li>
+            <li>
+              SCADA/HMI configuration, monitoring and
+              communication diagnostics.
+            </li>
+          </ul>
 
-      <strong>Core expertise</strong>
+          <div class="tools">
+            <p>
+              <strong>PLC platforms:</strong>
+              Siemens S7-300/1200/1500, Allen-Bradley SLC 500,
+              WAGO, ABB, Delta and Schneider.
+            </p>
+          </div>
+        </div>
+      </details>
 
-      <p>
-        Power Generation · PLC &amp; SCADA · Generator Protection ·
-        HV/LV Systems · Testing &amp; Commissioning
-      </p>
+      <!-- 2. GENERATOR CONTROL -->
+
+      <details>
+        <summary>
+          <span class="summary-content">
+            <span class="skill-name">
+              Generator Control &amp; Synchronisation
+            </span>
+
+            <span class="skill-preview">
+              <span class="skill-tag">DEIF AGC/PPU</span>
+              <span class="skill-tag">Woodward easYgen</span>
+              <span class="skill-tag">723PLUS</span>
+              <span class="skill-tag">Load Sharing</span>
+            </span>
+          </span>
+        </summary>
+
+        <div class="detail-content">
+          <ul>
+            <li>
+              Generator controller configuration, commissioning,
+              functional testing and fault diagnosis.
+            </li>
+            <li>
+              Manual and automatic synchronisation, dead-bus
+              operation and generator breaker closing checks.
+            </li>
+            <li>
+              Grid-parallel and island-mode operation,
+              governor control and active-power regulation.
+            </li>
+            <li>
+              Isochronous load sharing, control interfaces,
+              breaker feedback and electrical interlocks.
+            </li>
+          </ul>
+
+          <div class="tools">
+            <p>
+              <strong>Controllers:</strong>
+              DEIF AGC-4, PPU-2, PPU-3 and HMI systems;
+              Woodward easYgen and 723PLUS.
+            </p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. PROTECTION, ALTERNATORS AND AVR -->
+
+      <details>
+        <summary>
+          <span class="summary-content">
+            <span class="skill-name">
+              Protection, Alternators &amp; AVR
+            </span>
+
+            <span class="skill-preview">
+              <span class="skill-tag">VAMP 300G</span>
+              <span class="skill-tag">ABB UNITROL 1020</span>
+              <span class="skill-tag">Leroy-Somer D700</span>
+            </span>
+          </span>
+        </summary>
+
+        <div class="detail-content">
+          <ul>
+            <li>
+              Protection relay configuration, parameter
+              verification and functional testing.
+            </li>
+            <li>
+              Overcurrent, differential, earth-fault,
+              reverse-power, voltage and frequency protection.
+            </li>
+            <li>
+              CT/PT circuits, breaker trip logic, shutdown
+              interfaces and protection fault diagnosis.
+            </li>
+            <li>
+              Alternator testing, excitation systems,
+              AVR configuration and voltage regulation.
+            </li>
+            <li>
+              Insulation-resistance checks and winding/bearing
+              temperature monitoring.
+            </li>
+          </ul>
+
+          <div class="tools">
+            <p>
+              <strong>Equipment:</strong>
+              ABB, AVK and Leroy-Somer alternators;
+              VAMP 300G, ABB UNITROL 1020 and Leroy-Somer D700.
+            </p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 4. ELECTRICAL SYSTEMS -->
+
+      <details>
+        <summary>
+          <span class="summary-content">
+            <span class="skill-name">
+              Electrical Systems &amp; Commissioning
+            </span>
+
+            <span class="skill-preview">
+              <span class="skill-tag">11/33 kV</span>
+              <span class="skill-tag">Switchgear</span>
+              <span class="skill-tag">Transformers</span>
+              <span class="skill-tag">MCCs</span>
+              <span class="skill-tag">Testing</span>
+            </span>
+          </span>
+        </summary>
+
+        <div class="detail-content">
+          <ul>
+            <li>
+              Electrical installation verification, cable
+              termination, panel wiring, earthing and bonding.
+            </li>
+            <li>
+              HV/LV switchgear, transformers, circuit breakers,
+              motor control centres and plant auxiliaries.
+            </li>
+            <li>
+              Instrumentation, sensor signals, loop testing
+              and electrical schematic interpretation.
+            </li>
+            <li>
+              Pre-commissioning, continuity and interlock
+              checks, functional testing and fault diagnosis.
+            </li>
+            <li>
+              Experience with HV isolation, lockout/tagout,
+              proving de-energisation and protective earthing
+              under site procedures.
+            </li>
+          </ul>
+
+          <div class="tools">
+            <p>
+              <strong>Systems:</strong>
+              ACB, VCB and SF6 breakers, MCCs, VFDs,
+              4–20 mA instrumentation and PT100 sensors.
+            </p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5. ENGINEERING SOFTWARE -->
+
+      <details>
+        <summary>
+          <span class="summary-content">
+            <span class="skill-name">Engineering Software</span>
+
+            <span class="skill-preview">
+              <span class="skill-tag">SIMATIC Manager</span>
+              <span class="skill-tag">TIA V12</span>
+              <span class="skill-tag">Woodward Tools</span>
+              <span class="skill-tag">ETAP</span>
+              <span class="skill-tag">AutoCAD</span>
+            </span>
+          </span>
+        </summary>
+
+        <div class="detail-content">
+          <div class="software-group">
+            <h3>PLC, SCADA &amp; HMI</h3>
+            <p>
+              Siemens STEP 7 Classic (SIMATIC Manager),
+              TIA Portal V12, SIMATIC WinCC SCADA and IGSS.
+            </p>
+          </div>
+
+          <div class="software-group">
+            <h3>Generator &amp; Engine Control</h3>
+            <p>
+              Woodward ToolKit, LeoPC1, Watch Window,
+              ServLink and Control Assistant; Altronic software.
+            </p>
+          </div>
+
+          <div class="software-group">
+            <h3>Engineering Design &amp; Analysis</h3>
+            <p>AutoCAD 2D, ETAP, MATLAB and PSpice.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6. INDUSTRIAL COMMUNICATION -->
+
+      <details>
+        <summary>
+          <span class="summary-content">
+            <span class="skill-name">
+              Industrial Communication &amp; Networking
+            </span>
+
+            <span class="skill-preview">
+              <span class="skill-tag">PROFIBUS</span>
+              <span class="skill-tag">PROFINET</span>
+              <span class="skill-tag">Modbus RTU/TCP</span>
+              <span class="skill-tag">Industrial Ethernet</span>
+            </span>
+          </span>
+        </summary>
+
+        <div class="detail-content">
+          <div class="software-group">
+            <h3>Industrial Communication</h3>
+            <p>
+              PROFIBUS, PROFINET, Modbus RTU, Modbus TCP,
+              Industrial Ethernet and LON/LonWorks.
+            </p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 7. DATA ANALYTICS -->
+
+      <details>
+        <summary>
+          <span class="summary-content">
+            <span class="skill-name">
+              Data Analytics &amp; Business Intelligence
+            </span>
+
+            <span class="skill-preview">
+              <span class="skill-tag">Power BI</span>
+              <span class="skill-tag">Excel</span>
+              <span class="skill-tag">Power Query</span>
+              <span class="skill-tag">DAX</span>
+              <span class="skill-tag">VBA</span>
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">Python</span>
+            </span>
+          </span>
+        </summary>
+
+        <div class="detail-content">
+          <div class="software-group">
+            <h3>Business Intelligence &amp; Visualisation</h3>
+            <p>
+              Microsoft Power BI, DAX and Tableau — interactive
+              dashboards, calculations, data visualisation
+              and business reporting.
+            </p>
+          </div>
+
+          <div class="software-group">
+            <h3>Data Analysis &amp; Automation</h3>
+            <p>
+              Microsoft Excel, Power Query and Visual Basic for
+              Applications (VBA) — formulas, PivotTables, charts,
+              data preparation, macros and report automation.
+            </p>
+          </div>
+
+          <div class="software-group">
+            <h3>Databases &amp; SQL</h3>
+            <p>
+              Microsoft Access, SQL and SQL Server Management
+              Studio (SSMS) — database queries, reporting
+              and data retrieval.
+            </p>
+          </div>
+
+          <div class="software-group">
+            <h3>Programming &amp; Analytics</h3>
+            <p>
+              Python (pandas, Matplotlib) — data cleaning,
+              analysis and visualisation. Microsoft Visual
+              Basic .NET — Windows applications and utilities.
+            </p>
+          </div>
+        </div>
+      </details>
 
     </div>
-
-    <!-- ======================================== -->
-    <!-- SKILLS AND TECHNOLOGIES                  -->
-    <!-- ======================================== -->
-
-    <section aria-labelledby="skills-heading">
-
-      <div class="section-heading">
-
-        <h2 id="skills-heading">
-          Skills &amp; Technologies
-        </h2>
-
-        <p>
-          Select a category to explore the technical details.
-        </p>
-
-      </div>
-
-      <div class="skill-list">
-
-
-        <!-- ==================================== -->
-        <!-- 1. AUTOMATION AND PLC                -->
-        <!-- ==================================== -->
-
-        <details>
-
-          <summary>
-
-            <span class="summary-content">
-
-              <span class="skill-name">
-                Automation &amp; PLC
-              </span>
-
-              <span class="skill-preview">
-
-                <span class="skill-tag">Siemens S7</span>
-                <span class="skill-tag">TIA Portal</span>
-                <span class="skill-tag">WinCC</span>
-                <span class="skill-tag">Allen-Bradley</span>
-                <span class="skill-tag">WAGO</span>
-
-              </span>
-
-            </span>
-
-          </summary>
-
-          <div class="detail-content">
-
-            <ul>
-
-              <li>
-                PLC configuration, programming, online diagnostics
-                and troubleshooting.
-              </li>
-
-              <li>
-                Control sequences, permissives, interlocks,
-                shutdown logic and alarm processing.
-              </li>
-
-              <li>
-                Digital and analogue I/O verification, signal
-                tracing and functional testing.
-              </li>
-
-              <li>
-                SCADA/HMI configuration, monitoring and
-                communication diagnostics.
-              </li>
-
-            </ul>
-
-            <div class="tools">
-
-              <p>
-                <strong>PLC platforms:</strong>
-                Siemens S7-300/1200/1500, Allen-Bradley SLC 500,
-                WAGO, ABB, Delta and Schneider.
-              </p>
-
-            </div>
-
-          </div>
-
-        </details>
-
-
-        <!-- ==================================== -->
-        <!-- 2. GENERATOR CONTROL                 -->
-        <!-- ==================================== -->
-
-        <details>
-
-          <summary>
-
-            <span class="summary-content">
-
-              <span class="skill-name">
-                Generator Control &amp; Synchronisation
-              </span>
-
-              <span class="skill-preview">
-
-                <span class="skill-tag">DEIF AGC/PPU</span>
-                <span class="skill-tag">Woodward easYgen</span>
-                <span class="skill-tag">723PLUS</span>
-                <span class="skill-tag">Load Sharing</span>
-
-              </span>
-
-            </span>
-
-          </summary>
-
-          <div class="detail-content">
-
-            <ul>
-
-              <li>
-                Generator controller configuration, commissioning,
-                functional testing and fault diagnosis.
-              </li>
-
-              <li>
-                Manual and automatic synchronisation, dead-bus
-                operation and generator breaker closing checks.
-              </li>
-
-              <li>
-                Grid-parallel and island-mode operation,
-                governor control and active-power regulation.
-              </li>
-
-              <li>
-                Isochronous load sharing, control interfaces,
-                breaker feedback and electrical interlocks.
-              </li>
-
-            </ul>
-
-            <div class="tools">
-
-              <p>
-                <strong>Controllers:</strong>
-                DEIF AGC-4, PPU-2, PPU-3 and HMI systems;
-                Woodward easYgen and 723PLUS.
-              </p>
-
-            </div>
-
-          </div>
-
-        </details>
-
-
-        <!-- ==================================== -->
-        <!-- 3. PROTECTION, ALTERNATORS AND AVR   -->
-        <!-- ==================================== -->
-
-        <details>
-
-          <summary>
-
-            <span class="summary-content">
-
-              <span class="skill-name">
-                Protection, Alternators &amp; AVR
-              </span>
-
-              <span class="skill-preview">
-
-                <span class="skill-tag">VAMP 300G</span>
-                <span class="skill-tag">ABB UNITROL 1020</span>
-                <span class="skill-tag">Leroy-Somer D700</span>
-
-              </span>
-
-            </span>
-
-          </summary>
-
-          <div class="detail-content">
-
-            <ul>
-
-              <li>
-                Protection relay configuration, parameter
-                verification and functional testing.
-              </li>
-
-              <li>
-                Overcurrent, differential, earth-fault,
-                reverse-power, voltage and frequency protection.
-              </li>
-
-              <li>
-                CT/PT circuits, breaker trip logic, shutdown
-                interfaces and protection fault diagnosis.
-              </li>
-
-              <li>
-                Alternator testing, excitation systems,
-                AVR configuration and voltage regulation.
-              </li>
-
-              <li>
-                Insulation-resistance checks and winding/bearing
-                temperature monitoring.
-              </li>
-
-            </ul>
-
-            <div class="tools">
-
-              <p>
-                <strong>Equipment:</strong>
-                ABB, AVK and Leroy-Somer alternators;
-                VAMP 300G, ABB UNITROL 1020 and Leroy-Somer D700.
-              </p>
-
-            </div>
-
-          </div>
-
-        </details>
-
-
-        <!-- ==================================== -->
-        <!-- 4. ELECTRICAL SYSTEMS                -->
-        <!-- ==================================== -->
-
-        <details>
-
-          <summary>
-
-            <span class="summary-content">
-
-              <span class="skill-name">
-                Electrical Systems &amp; Commissioning
-              </span>
-
-              <span class="skill-preview">
-
-                <span class="skill-tag">11/33 kV</span>
-                <span class="skill-tag">Switchgear</span>
-                <span class="skill-tag">Transformers</span>
-                <span class="skill-tag">MCCs</span>
-                <span class="skill-tag">Testing</span>
-
-              </span>
-
-            </span>
-
-          </summary>
-
-          <div class="detail-content">
-
-            <ul>
-
-              <li>
-                Electrical installation verification, cable
-                termination, panel wiring, earthing and bonding.
-              </li>
-
-              <li>
-                HV/LV switchgear, transformers, circuit breakers,
-                motor control centres and plant auxiliaries.
-              </li>
-
-              <li>
-                Instrumentation, sensor signals, loop testing
-                and electrical schematic interpretation.
-              </li>
-
-              <li>
-                Pre-commissioning, continuity and interlock
-                checks, functional testing and fault diagnosis.
-              </li>
-
-              <li>
-                Experience with HV isolation, lockout/tagout,
-                proving de-energisation and protective earthing
-                under site procedures.
-              </li>
-
-            </ul>
-
-            <div class="tools">
-
-              <p>
-                <strong>Systems:</strong>
-                ACB, VCB and SF6 breakers, MCCs, VFDs,
-                4–20 mA instrumentation and PT100 sensors.
-              </p>
-
-            </div>
-
-          </div>
-
-        </details>
-
-
-        <!-- ==================================== -->
-        <!-- 5. ENGINEERING SOFTWARE              -->
-        <!-- ==================================== -->
-
-        <details>
-
-          <summary>
-
-            <span class="summary-content">
-
-              <span class="skill-name">
-                Engineering Software
-              </span>
-
-              <span class="skill-preview">
-
-                <span class="skill-tag">SIMATIC Manager</span>
-                <span class="skill-tag">TIA V12</span>
-                <span class="skill-tag">Woodward Tools</span>
-                <span class="skill-tag">ETAP</span>
-                <span class="skill-tag">AutoCAD</span>
-
-              </span>
-
-            </span>
-
-          </summary>
-
-          <div class="detail-content">
-
-            <div class="software-group">
-
-              <h3>PLC, SCADA &amp; HMI</h3>
-
-              <p>
-                Siemens STEP 7 Classic (SIMATIC Manager),
-                TIA Portal V12, SIMATIC WinCC SCADA and IGSS.
-              </p>
-
-            </div>
-
-            <div class="software-group">
-
-              <h3>Generator &amp; Engine Control</h3>
-
-              <p>
-                Woodward ToolKit, LeoPC1, Watch Window,
-                ServLink and Control Assistant; Altronic software.
-              </p>
-
-            </div>
-
-            <div class="software-group">
-
-              <h3>Engineering Design &amp; Analysis</h3>
-
-              <p>
-                AutoCAD 2D, ETAP, MATLAB and PSpice.
-              </p>
-
-            </div>
-
-          </div>
-
-        </details>
-
-
-        <!-- ==================================== -->
-        <!-- 6. INDUSTRIAL COMMUNICATION          -->
-        <!-- ==================================== -->
-
-        <details>
-
-          <summary>
-
-            <span class="summary-content">
-
-              <span class="skill-name">
-                Industrial Communication &amp; Networking
-              </span>
-
-              <span class="skill-preview">
-
-                <span class="skill-tag">PROFIBUS</span>
-                <span class="skill-tag">PROFINET</span>
-                <span class="skill-tag">Modbus RTU/TCP</span>
-                <span class="skill-tag">Industrial Ethernet</span>
-
-              </span>
-
-            </span>
-
-          </summary>
-
-          <div class="detail-content">
-
-            <div class="software-group">
-
-              <h3>Industrial Communication</h3>
-
-              <p>
-                PROFIBUS, PROFINET, Modbus RTU, Modbus TCP,
-                Industrial Ethernet and LON/LonWorks.
-              </p>
-
-            </div>
-
-          </div>
-
-        </details>
-
-
-        <!-- ==================================== -->
-        <!-- 7. DATA ANALYTICS                    -->
-        <!-- ==================================== -->
-
-        <details>
-
-          <summary>
-
-            <span class="summary-content">
-
-              <span class="skill-name">
-                Data Analytics &amp; Business Intelligence
-              </span>
-
-              <span class="skill-preview">
-
-                <span class="skill-tag">Power BI</span>
-                <span class="skill-tag">Excel</span>
-                <span class="skill-tag">Power Query</span>
-                <span class="skill-tag">DAX</span>
-                <span class="skill-tag">VBA</span>
-                <span class="skill-tag">SQL</span>
-                <span class="skill-tag">Python</span>
-
-              </span>
-
-            </span>
-
-          </summary>
-
-          <div class="detail-content">
-
-            <div class="software-group">
-
-              <h3>Business Intelligence &amp; Visualisation</h3>
-
-              <p>
-                Microsoft Power BI, DAX and Tableau — interactive
-                dashboards, calculations, data visualisation
-                and business reporting.
-              </p>
-
-            </div>
-
-            <div class="software-group">
-
-              <h3>Data Analysis &amp; Automation</h3>
-
-              <p>
-                Microsoft Excel, Power Query and Visual Basic for
-                Applications (VBA) — formulas, PivotTables, charts,
-                data preparation, macros and report automation.
-              </p>
-
-            </div>
-
-            <div class="software-group">
-
-              <h3>Databases &amp; SQL</h3>
-
-              <p>
-                Microsoft Access, SQL and SQL Server Management
-                Studio (SSMS) — database queries, reporting
-                and data retrieval.
-              </p>
-
-            </div>
-
-            <div class="software-group">
-
-              <h3>Programming &amp; Analytics</h3>
-
-              <p>
-                Python (pandas, Matplotlib) — data cleaning,
-                analysis and visualisation. Microsoft Visual
-                Basic .NET — Windows applications and utilities.
-              </p>
-
-            </div>
-
-          </div>
-
-        </details>
-
-
-      </div>
-      <!-- END SKILL LIST -->
-
-    </section>
-    <!-- END SKILLS SECTION -->
-
-
-    <!-- ======================================== -->
-    <!-- RELATED EXPERIENCE                       -->
-    <!-- ======================================== -->
-
-    <section class="related" aria-labelledby="related-heading">
-
-      <h2 id="related-heading">
-        Related Experience
-      </h2>
-
-      <p>
-        See how these capabilities relate to my engineering
-        projects and professional roles.
-      </p>
-
-      <div class="actions">
-
-        <a class="button" href="projects.html">
-          View Projects
-        </a>
-
-        <a class="button secondary" href="experience.html">
-          View Experience
-        </a>
-
-      </div>
-
-    </section>
+    <!-- END SKILL LIST -->
 
   </main>
 
-
-  <!-- ======================================== -->
-  <!-- FOOTER                                   -->
-  <!-- ======================================== -->
+  <!-- FOOTER -->
 
   <footer>
     © 2026 Didarul Alam Shikder · Engineering Portfolio
   </footer>
 
-
-  <!-- ======================================== -->
-  <!-- PRINT SUPPORT                            -->
-  <!-- ======================================== -->
+  <!-- PRINT SUPPORT -->
 
   <script>
     const skillDetails = [
@@ -1036,7 +699,6 @@
     let previousPrintState = null;
 
     window.addEventListener("beforeprint", () => {
-
       if (previousPrintState !== null) return;
 
       previousPrintState = skillDetails.map(item => item.open);
@@ -1044,11 +706,9 @@
       skillDetails.forEach(item => {
         item.open = true;
       });
-
     });
 
     window.addEventListener("afterprint", () => {
-
       if (previousPrintState === null) return;
 
       skillDetails.forEach((item, index) => {
@@ -1056,7 +716,6 @@
       });
 
       previousPrintState = null;
-
     });
   </script>
 
