@@ -88,7 +88,7 @@
       margin-bottom: 8px;
     }
 
-    /* Clickable company names */
+    /* Company website links */
     .company-link {
       color: #173b60;
       font-weight: 700;
@@ -102,11 +102,17 @@
         text-decoration-color 0.15s;
     }
 
-    .company-link:hover,
-    .company-link:focus-visible {
+    /* Mouse hover: highlight only, no blue border */
+    .company-link:hover {
       color: #0b192e;
       background-color: #dcecff;
       text-decoration-color: #1765b5;
+    }
+
+    /* Keep a visible focus indicator for keyboard users */
+    .company-link:focus-visible {
+      color: #0b192e;
+      background-color: #dcecff;
       outline: 2px solid #1765b5;
       outline-offset: 3px;
     }
@@ -331,7 +337,7 @@
 
       <p>
         <a class="company-link"
-           href="https://www.danaengineersbd.com/"
+           href="https://www.danagrpbd.com/concern-details/dana-engineers-international-ltd"
            target="_blank"
            rel="noopener noreferrer"
            title="Opens in a new tab">Dana Engineers International Ltd</a>
@@ -380,7 +386,7 @@
 
       <p>
         <a class="company-link"
-           href="https://www.aggreko.com/en-nz"
+           href="https://www.aggreko.com/en-ae"
            target="_blank"
            rel="noopener noreferrer"
            title="Opens in a new tab">Aggreko International Power Plant</a>
