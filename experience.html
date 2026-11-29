@@ -6,7 +6,9 @@
   <title>Experience | DAS Engineering Portfolio</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -20,7 +22,8 @@
       color: white;
     }
 
-    nav, main {
+    nav,
+    main {
       max-width: 1100px;
       margin: auto;
       padding: 24px;
@@ -33,16 +36,25 @@
       align-items: center;
     }
 
-    nav strong { margin-right: auto; }
+    nav strong {
+      margin-right: auto;
+    }
 
     nav a {
       color: #b8d9ff;
       text-decoration: none;
     }
 
+    nav a:hover,
+    nav a:focus-visible {
+      color: white;
+      text-decoration: underline;
+    }
+
     nav a[aria-current="page"] {
       color: white;
       text-decoration: underline;
+      text-underline-offset: 5px;
     }
 
     main {
@@ -60,6 +72,10 @@
       margin-top: 0;
     }
 
+    a {
+      color: #1765b5;
+    }
+
     .card {
       background: white;
       border: 1px solid #dce4ed;
@@ -68,10 +84,34 @@
       margin: 18px 0;
     }
 
-    .card li { margin-bottom: 8px; }
+    .card li {
+      margin-bottom: 8px;
+    }
 
-    a { color: #1765b5; }
+    /* Clickable company names */
+    .company-link {
+      color: #173b60;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: #9ab9d8;
+      text-underline-offset: 4px;
+      border-radius: 4px;
+      transition:
+        background-color 0.15s,
+        color 0.15s,
+        text-decoration-color 0.15s;
+    }
 
+    .company-link:hover,
+    .company-link:focus-visible {
+      color: #0b192e;
+      background-color: #dcecff;
+      text-decoration-color: #1765b5;
+      outline: 2px solid #1765b5;
+      outline-offset: 3px;
+    }
+
+    /* More / Less buttons */
     .more-button {
       display: block;
       width: fit-content;
@@ -81,20 +121,24 @@
       background: none;
       color: #1765b5;
       font: inherit;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .more-button:hover {
       text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .more-button:focus-visible {
       outline: 2px solid #1765b5;
       outline-offset: 4px;
+      border-radius: 2px;
     }
 
-    [hidden] { display: none !important; }
+    [hidden] {
+      display: none !important;
+    }
   </style>
 </head>
 
@@ -102,6 +146,7 @@
   <header>
     <nav aria-label="Main navigation">
       <strong>ENGINEERING PORTFOLIO</strong>
+
       <a href="index.html">Home</a>
       <a href="index.html#about">About</a>
       <a href="experience.html" aria-current="page">Experience</a>
@@ -126,160 +171,253 @@
     <!-- MATRIX SECURITY GROUP -->
     <article class="card">
       <h2>Monitoring Intelligence Centre Operator</h2>
-      <p><strong>Matrix Security Group Ltd</strong> | New Zealand</p>
+
+      <p>
+        <a class="company-link"
+           href="https://matrixsecurity.co.nz/"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Opens in a new tab">Matrix Security Group Ltd</a>
+        | New Zealand
+      </p>
+
       <p>July 2026–Present</p>
 
       <ul>
-        <li>Monitor and assess alarm, video, access-control and related
-            system events in a 24/7 operational environment.</li>
-        <li>Analyse and prioritise events using established procedures,
-            customer instructions, video verification and AI-assisted tools.</li>
+        <li>
+          Monitor and assess alarm, video, access-control and related
+          system events in a 24/7 operational environment.
+        </li>
+        <li>
+          Analyse and prioritise events using established procedures,
+          customer instructions, video verification and AI-assisted tools.
+        </li>
       </ul>
 
       <ul id="matrix-extra">
-        <li>Identify recurring false alarms, system issues and operational
-            risks, and escalate them for technical or operational review.</li>
-        <li>Coordinate responses with customers, patrol teams, technical
-            teams and emergency services while maintaining accurate
-            incident records.</li>
+        <li>
+          Identify recurring false alarms, system issues and operational
+          risks, and escalate them for technical or operational review.
+        </li>
+        <li>
+          Coordinate responses with customers, patrol teams, technical
+          teams and emergency services while maintaining accurate
+          incident records.
+        </li>
       </ul>
 
-      <button class="more-button" type="button"
+      <button class="more-button"
+              type="button"
               aria-controls="matrix-extra"
-              aria-expanded="true" hidden>
-        Less…
-      </button>
+              aria-expanded="true"
+              hidden>Less…</button>
     </article>
 
-    <!-- ROLLS-ROYCE / BERGEN ENGINES / LANGLEY -->
+    <!-- ROLLS-ROYCE / BERGEN ENGINES / LANGLEY HOLDINGS -->
     <article class="card">
       <h2>Senior Field Service Engineer</h2>
-      <p><strong>Bergen Engines Bangladesh</strong> | Bangladesh</p>
+
       <p>
-        Rolls-Royce Power Systems AG: May 2015–December 2021<br>
-        Langley Holdings plc: January 2022–June 2025
+        <a class="company-link"
+           href="https://www.bergenengines.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Opens in a new tab">Bergen Engines Bangladesh</a>
+        | Bangladesh
+      </p>
+
+      <p>
+        <a class="company-link"
+           href="https://www.rolls-royce.com/products-and-services/power-systems"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Opens in a new tab">Rolls-Royce Power Systems AG</a>:
+        May 2015–December 2021
+        <br>
+        <a class="company-link"
+           href="https://www.langleyholdings.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Opens in a new tab">Langley Holdings plc</a>:
+        January 2022–June 2025
       </p>
 
       <ul>
-        <li>Delivered electrical field service engineering, installation,
-            commissioning, preventive and corrective maintenance,
-            root-cause analysis and fault diagnosis of Bergen medium-speed
-            power-generation units (7 MW and 9.3 MW), including generator
-            electrical, automation, protection and auxiliary systems.</li>
-        <li>Performed electrical installation, testing, commissioning and
-            troubleshooting of 11 kV alternators, HV/LV switchgear,
-            generator circuit breakers, motor control cabinets (MCCs),
-            electrical control panels, power/control wiring, cable
-            terminations and earthing systems.</li>
+        <li>
+          Delivered electrical field service engineering, installation,
+          commissioning, preventive and corrective maintenance,
+          root-cause analysis and fault diagnosis of Bergen medium-speed
+          power-generation units (7 MW and 9.3 MW), including generator
+          electrical, automation, protection and auxiliary systems.
+        </li>
+        <li>
+          Performed electrical installation, testing, commissioning and
+          troubleshooting of 11 kV alternators, HV/LV switchgear,
+          generator circuit breakers, motor control cabinets (MCCs),
+          electrical control panels, power/control wiring, cable
+          terminations and earthing systems.
+        </li>
       </ul>
 
       <ul id="bergen-extra">
-        <li>Programmed, configured, commissioned and troubleshot Siemens
-            SIMATIC S7-300/1200/1500 and WAGO PLC systems, including
-            ladder/FBD logic, hardware configuration, I/O diagnostics,
-            control logic modifications, interlocks, permissive logic
-            and sequential control.</li>
-        <li>Installed, configured, integrated and troubleshot Siemens
-            WinCC and industrial SCADA/HMI systems, including process
-            visualisation, alarm/event management, data acquisition,
-            PLC communication interfaces and plant control integration.</li>
-        <li>Configured, commissioned, tested and troubleshot DEIF AGC-4,
-            PPU-2/PPU-3 and Woodward generator control systems, including
-            automatic/manual synchronisation, dead-bus closing, generator
-            circuit-breaker control, active/reactive load sharing and
-            power management.</li>
-        <li>Performed testing, commissioning and fault diagnosis of
-            generator protection systems, including overcurrent,
-            differential, reverse power, earth-fault, over/undervoltage,
-            over/underfrequency, negative-sequence and loss-of-excitation
-            protection relays.</li>
-        <li>Configured, parameterised, commissioned and troubleshot ABB
-            UNITROL 1020 and Leroy-Somer D700 automatic voltage regulators
-            (AVRs), generator excitation systems and Woodward 723/723PLUS
-            electronic governors, including voltage regulation, reactive
-            power control, engine speed regulation and actuator control.</li>
-        <li>Performed instrumentation calibration, loop checking, signal
-            verification, functional testing and troubleshooting of PT100
-            temperature sensors, pressure transmitters, speed sensors,
-            motor control circuits, industrial air compressors and
-            associated power-plant auxiliary control systems.</li>
-        <li>Provided electrical commissioning and technical support for
-            75 MW, 113 MW and 150 MW power-generation projects, including
-            installation verification, insulation resistance testing,
-            phase-sequence verification, functional testing, generator
-            breaker checks, fault rectification and plant start-up support,
-            applying HV/LV isolation and permit-to-work procedures.</li>
-        <li>Served as Electrical Technical Adviser for a 108 MW HFO power
-            plant, providing specialist support in complex electrical
-            fault diagnosis, preventive maintenance, equipment reliability,
-            technical recommendations and coordination with operations,
-            maintenance and customer teams to minimise unplanned downtime.</li>
+        <li>
+          Programmed, configured, commissioned and troubleshot Siemens
+          SIMATIC S7-300/1200/1500 and WAGO PLC systems, including
+          ladder/FBD logic, hardware configuration, I/O diagnostics,
+          control logic modifications, interlocks, permissive logic
+          and sequential control.
+        </li>
+        <li>
+          Installed, configured, integrated and troubleshot Siemens
+          WinCC and industrial SCADA/HMI systems, including process
+          visualisation, alarm/event management, data acquisition,
+          PLC communication interfaces and plant control integration.
+        </li>
+        <li>
+          Configured, commissioned, tested and troubleshot DEIF AGC-4,
+          PPU-2/PPU-3 and Woodward generator control systems, including
+          automatic/manual synchronisation, dead-bus closing, generator
+          circuit-breaker control, active/reactive load sharing and
+          power management.
+        </li>
+        <li>
+          Performed testing, commissioning and fault diagnosis of
+          generator protection systems, including overcurrent,
+          differential, reverse power, earth-fault, over/undervoltage,
+          over/underfrequency, negative-sequence and loss-of-excitation
+          protection relays.
+        </li>
+        <li>
+          Configured, parameterised, commissioned and troubleshot ABB
+          UNITROL 1020 and Leroy-Somer D700 automatic voltage regulators
+          (AVRs), generator excitation systems and Woodward 723/723PLUS
+          electronic governors, including voltage regulation, reactive
+          power control, engine speed regulation and actuator control.
+        </li>
+        <li>
+          Performed instrumentation calibration, loop checking, signal
+          verification, functional testing and troubleshooting of PT100
+          temperature sensors, pressure transmitters, speed sensors,
+          motor control circuits, industrial air compressors and
+          associated power-plant auxiliary control systems.
+        </li>
+        <li>
+          Provided electrical commissioning and technical support for
+          75 MW, 113 MW and 150 MW power-generation projects, including
+          installation verification, insulation resistance testing,
+          phase-sequence verification, functional testing, generator
+          breaker checks, fault rectification and plant start-up support,
+          applying HV/LV isolation and permit-to-work procedures.
+        </li>
+        <li>
+          Served as Electrical Technical Adviser for a 108 MW HFO power
+          plant, providing specialist support in complex electrical
+          fault diagnosis, preventive maintenance, equipment reliability,
+          technical recommendations and coordination with operations,
+          maintenance and customer teams to minimise unplanned downtime.
+        </li>
       </ul>
 
-      <button class="more-button" type="button"
+      <button class="more-button"
+              type="button"
               aria-controls="bergen-extra"
-              aria-expanded="true" hidden>
-        Less…
-      </button>
+              aria-expanded="true"
+              hidden>Less…</button>
     </article>
 
-    <!-- DANA ENGINEERS -->
+    <!-- DANA ENGINEERS INTERNATIONAL -->
     <article class="card">
       <h2>Service Engineer</h2>
-      <p><strong>Dana Engineers International Ltd</strong> | Bangladesh</p>
+
+      <p>
+        <a class="company-link"
+           href="https://www.danaengineersbd.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Opens in a new tab">Dana Engineers International Ltd</a>
+        | Bangladesh
+      </p>
+
       <p>January 2014–April 2015</p>
 
       <ul>
-        <li>Maintained and troubleshot GE/Waukesha 1100 kW,
-            1250 kVA gas generators.</li>
-        <li>Worked with Siemens S7-300/1200, Allen-Bradley SLC 500,
-            WAGO, Delta and Schneider Electric PLC systems.</li>
+        <li>
+          Maintained and troubleshot GE/Waukesha 1100 kW,
+          1250 kVA gas generators.
+        </li>
+        <li>
+          Worked with Siemens S7-300/1200, Allen-Bradley SLC 500,
+          WAGO, Delta and Schneider Electric PLC systems.
+        </li>
       </ul>
 
       <ul id="dana-extra">
-        <li>Supported Siemens, DEIF and GE FANUC HMI/interface
-            controllers, including installation, commissioning
-            and operation.</li>
-        <li>Upgraded device programs to customer requirements and
-            commissioned new control-panel systems.</li>
-        <li>Performed basic troubleshooting and repair of electrical
-            control units and devices.</li>
+        <li>
+          Supported Siemens, DEIF and GE FANUC HMI/interface
+          controllers, including installation, commissioning
+          and operation.
+        </li>
+        <li>
+          Upgraded device programs to customer requirements and
+          commissioned new control-panel systems.
+        </li>
+        <li>
+          Performed basic troubleshooting and repair of electrical
+          control units and devices.
+        </li>
       </ul>
 
-      <button class="more-button" type="button"
+      <button class="more-button"
+              type="button"
               aria-controls="dana-extra"
-              aria-expanded="true" hidden>
-        Less…
-      </button>
+              aria-expanded="true"
+              hidden>Less…</button>
     </article>
 
     <!-- AGGREKO -->
     <article class="card">
       <h2>Senior Electrical Engineer</h2>
-      <p><strong>Aggreko International Power Plant</strong> | Bangladesh</p>
+
+      <p>
+        <a class="company-link"
+           href="https://www.aggreko.com/en-nz"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Opens in a new tab">Aggreko International Power Plant</a>
+        | Bangladesh
+      </p>
+
       <p>July 2010–December 2013</p>
 
       <ul>
-        <li>Maintained and repaired Cummins 1120 kW, 440 V power
-            generators in accordance with service-manual requirements.</li>
-        <li>Maintained and troubleshot ABB 0.4 kV/11 kV/33 kV
-            transformers, switchgear, ACBs, SF6 circuit breakers
-            and control panels.</li>
+        <li>
+          Maintained and repaired Cummins 1120 kW, 440 V power
+          generators in accordance with service-manual requirements.
+        </li>
+        <li>
+          Maintained and troubleshot ABB 0.4 kV/11 kV/33 kV
+          transformers, switchgear, ACBs, SF6 circuit breakers
+          and control panels.
+        </li>
       </ul>
 
       <ul id="aggreko-extra">
-        <li>Troubleshot Stamford and Leroy-Somer alternators, Cummins
-            gas engines and Perkins diesel generators.</li>
-        <li>Worked with site single-line diagrams (SLDs), SCADA,
-            generator/transformer control diagrams, electrical
-            isolation/energisation and permit-to-work processes.</li>
+        <li>
+          Troubleshot Stamford and Leroy-Somer alternators, Cummins
+          gas engines and Perkins diesel generators.
+        </li>
+        <li>
+          Worked with site single-line diagrams (SLDs), SCADA,
+          generator/transformer control diagrams, electrical
+          isolation/energisation and permit-to-work processes.
+        </li>
       </ul>
 
-      <button class="more-button" type="button"
+      <button class="more-button"
+              type="button"
               aria-controls="aggreko-extra"
-              aria-expanded="true" hidden>
-        Less…
-      </button>
+              aria-expanded="true"
+              hidden>Less…</button>
     </article>
 
     <p><a href="index.html">← Back to homepage</a></p>
@@ -299,11 +437,11 @@
         button.textContent = expanded ? 'Less…' : 'More…';
       }
 
-      // Start with only the first two points visible.
+      // Initially show only the first two points.
       setExpanded(false);
       button.hidden = false;
 
-      // Expand or collapse only this company's extra points.
+      // Expand or collapse this card independently.
       button.addEventListener('click', () => {
         const expanded =
           button.getAttribute('aria-expanded') === 'true';
