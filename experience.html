@@ -76,12 +76,28 @@
       color: #1765b5;
     }
 
+    /* Experience cards */
     .card {
       background: white;
       border: 1px solid #dce4ed;
       border-radius: 12px;
       padding: 24px;
       margin: 18px 0;
+    }
+
+    /* Job title left, company logos right */
+    .card-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 12px;
+    }
+
+    .card-heading h2 {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
     }
 
     .card li {
@@ -109,12 +125,66 @@
       text-decoration-color: #1765b5;
     }
 
-    /* Keep a visible focus indicator for keyboard users */
+    /* Visible focus indicator for keyboard navigation */
     .company-link:focus-visible {
       color: #0b192e;
       background-color: #dcecff;
       outline: 2px solid #1765b5;
       outline-offset: 3px;
+    }
+
+    /* Company logo container */
+    .company-logos {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+      max-width: 100%;
+    }
+
+    .company-logo {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* Matrix Security */
+    .logo-matrix {
+      width: 220px;
+    }
+
+    /* Bergen Engines: larger logo on navy background */
+    .logo-bergen {
+      width: 210px;
+      height: 90px;
+      padding: 8px;
+      background: #0b192e;
+      border-radius: 6px;
+    }
+
+    /* Rolls-Royce: preserve the vertical logo shape */
+    .logo-rolls-royce {
+      width: 70px;
+      height: 110px;
+    }
+
+    /* Dana Engineers: enlarge the wide horizontal logo */
+    .logo-dana {
+      width: 300px;
+    }
+
+    /*
+      Aggreko: display the complete square PNG.
+      No fixed-height container or overflow clipping.
+    */
+    .logo-aggreko {
+      width: 180px;
+      height: auto;
     }
 
     /* More / Less buttons */
@@ -146,94 +216,51 @@
       display: none !important;
     }
 
-    /* Job title on the left, company logos on the right */
-.card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 24px;
-  align-items: start;
-}
+    /* Mobile layout */
+    @media (max-width: 650px) {
+      nav,
+      main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
 
-.card > h2 {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: center;
-  margin: 0;
-}
+      .card {
+        padding: 18px;
+      }
 
-.company-logos {
-  grid-column: 2;
-  grid-row: 1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 12px;
-  max-width: 300px;
-}
+      .card-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
 
-/* All remaining card content uses the full width */
-.card > :not(h2):not(.company-logos) {
-  grid-column: 1 / -1;
-}
+      .company-logos {
+        align-self: flex-end;
+        width: 100%;
+        gap: 12px;
+      }
 
-.company-logo {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 190px;
-  max-height: 65px;
-  object-fit: contain;
-}
+      .logo-matrix {
+        width: min(200px, 100%);
+      }
 
-/* Bergen's white logo needs a dark background */
-.company-logo-white {
-  background: #0b192e;
-  padding: 10px;
-  border-radius: 6px;
-}
+      .logo-bergen {
+        width: min(190px, 65%);
+        height: 80px;
+      }
 
-/* Aggreko: enlarge the square image and hide excess empty space */
-.company-logos:has(img[src="aggreko.png"]) {
-  width: 180px;
-  height: 75px;
-  overflow: hidden;
-  justify-content: center;
-  align-items: center;
-}
+      .logo-rolls-royce {
+        width: min(60px, 25%);
+        height: 95px;
+      }
 
-.company-logo[src="aggreko.png"] {
-  width: 180px;
-  height: 180px;
-  max-width: none;
-  max-height: none;
-  flex-shrink: 0;
-}
+      .logo-dana {
+        width: min(270px, 100%);
+      }
 
-/* On small screens, put the logo below the title, still on the right */
-@media (max-width: 650px) {
-  .card {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 8px;
-  }
-
-  .card > h2 {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .company-logos {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: end;
-    max-width: 100%;
-  }
-}
-    /* Dark background for Bergen's white logo */
-    .company-logo-white {
-      background: #0b192e;
-      padding: 10px;
-      border-radius: 6px;
+      .logo-aggreko {
+        width: min(150px, 100%);
+      }
     }
   </style>
 </head>
@@ -266,13 +293,15 @@
 
     <!-- MATRIX SECURITY GROUP -->
     <article class="card">
-      <div class="company-logos">
-        <img class="company-logo"
-             src="matrix.png"
-             alt="Matrix Security">
-      </div>
+      <div class="card-heading">
+        <h2>Monitoring Intelligence Centre Operator</h2>
 
-      <h2>Monitoring Intelligence Centre Operator</h2>
+        <div class="company-logos">
+          <img class="company-logo logo-matrix"
+               src="matrix.png"
+               alt="Matrix Security">
+        </div>
+      </div>
 
       <p>
         <a class="company-link"
@@ -317,17 +346,19 @@
 
     <!-- ROLLS-ROYCE / BERGEN ENGINES / LANGLEY HOLDINGS -->
     <article class="card">
-      <div class="company-logos">
-        <img class="company-logo company-logo-white"
-             src="bergen.svg"
-             alt="Bergen Engines">
+      <div class="card-heading">
+        <h2>Senior Field Service Engineer</h2>
 
-        <img class="company-logo"
-             src="rolls-royce.svg"
-             alt="Rolls-Royce">
+        <div class="company-logos">
+          <img class="company-logo logo-bergen"
+               src="bergen.svg"
+               alt="Bergen Engines">
+
+          <img class="company-logo logo-rolls-royce"
+               src="rolls-royce.svg"
+               alt="Rolls-Royce">
+        </div>
       </div>
-
-      <h2>Senior Field Service Engineer</h2>
 
       <p>
         <a class="company-link"
@@ -439,13 +470,15 @@
 
     <!-- DANA ENGINEERS INTERNATIONAL -->
     <article class="card">
-      <div class="company-logos">
-        <img class="company-logo"
-             src="dana-engineers.webp"
-             alt="Dana Engineers International Ltd">
-      </div>
+      <div class="card-heading">
+        <h2>Service Engineer</h2>
 
-      <h2>Service Engineer</h2>
+        <div class="company-logos">
+          <img class="company-logo logo-dana"
+               src="dana-engineers.webp"
+               alt="Dana Engineers International Ltd">
+        </div>
+      </div>
 
       <p>
         <a class="company-link"
@@ -494,13 +527,15 @@
 
     <!-- AGGREKO -->
     <article class="card">
-      <div class="company-logos">
-        <img class="company-logo"
-             src="aggreko.png"
-             alt="Aggreko">
-      </div>
+      <div class="card-heading">
+        <h2>Senior Electrical Engineer</h2>
 
-      <h2>Senior Electrical Engineer</h2>
+        <div class="company-logos">
+          <img class="company-logo logo-aggreko"
+               src="aggreko.png"
+               alt="Aggreko">
+        </div>
+      </div>
 
       <p>
         <a class="company-link"
