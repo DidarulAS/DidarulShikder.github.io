@@ -89,7 +89,7 @@
             <div>
               <span class="contact-label">Location</span>
               <div class="contact-value">
-                Mount Roskill, Auckland 1041,<br>
+                7/21 Mount Roskill, Auckland 1041,<br>
                 New Zealand
               </div>
             </div>
