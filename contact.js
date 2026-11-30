@@ -1,168 +1,103 @@
-/* SMOOTH SCROLL TO CONTACT */
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* REMOVE THE OLD RIGHT-HAND SIDEBAR LAYOUT */
-
-.portfolio-layout,
-.portfolio-layout.experience-layout {
-  display: block;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px 24px 40px;
-}
-
-.portfolio-layout > main {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-}
-
-.experience-heading {
-  max-width: 1100px;
-}
-
 /* SHARED BOTTOM CONTACT BLOCK */
 
-.contact-footer {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px 32px;
-  scroll-margin-top: 24px;
-}
+(() => {
+  const icons = {
+    email: `
+      <rect x="3" y="5" width="18" height="14" rx="2"/>
+      <path d="m3 7 9 6 9-6"/>
+    `,
 
-.contact-panel {
-  background: #fff;
-  border: 1px solid #dce4ed;
-  border-radius: 12px;
-  padding: 24px;
-  color: #24364a;
-}
+    phone: `
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+        19.8 19.8 0 0 1-8.6-3.1
+        19.5 19.5 0 0 1-6-6
+        19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3
+        a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7.6 9.5
+        a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.7-.6l2.8.4
+        a2 2 0 0 1 1.7 2z"/>
+    `,
 
-.contact-panel h2 {
-  margin: 0 0 20px;
-  color: #173b60;
-  font-size: 28px;
-  line-height: 1.2;
-}
+    linkedin: `
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M8 10v7M8 7h.01M12 17v-7m0 3a3 3 0 0 1 6 0v4"/>
+    `,
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  margin: 0;
-  font-style: normal;
-}
+    location: `
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    `
+  };
 
-.contact-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  min-width: 0;
-  padding: 0 20px;
-  border-left: 1px solid #dce4ed;
-}
-
-.contact-item:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.contact-item:last-child {
-  padding-right: 0;
-}
-
-.contact-icon {
-  flex: 0 0 23px;
-  width: 23px;
-  height: 23px;
-  margin-top: 2px;
-  color: #173b60;
-}
-
-.contact-label {
-  display: block;
-  margin-bottom: 4px;
-  color: #102a47;
-  font-size: 15px;
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-.contact-value {
-  font-size: 14px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.contact-panel a {
-  color: #1765b5;
-  text-underline-offset: 3px;
-}
-
-.contact-panel a:hover {
-  color: #0b192e;
-}
-
-.contact-panel a:focus-visible {
-  outline: 3px solid #72b9ff;
-  outline-offset: 4px;
-}
-
-/* TABLET */
-
-@media (max-width: 900px) {
-  .contact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+  function icon(name) {
+    return `
+      <svg class="contact-icon"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        ${icons[name]}
+      </svg>
+    `;
   }
 
-  .contact-item {
-    padding: 0;
-    border: 0;
-  }
-}
+  document.querySelectorAll("[data-contact-footer]").forEach(block => {
+    block.innerHTML = `
+      <div class="contact-panel">
 
-/* MOBILE */
+        <h2>Contact</h2>
 
-@media (max-width: 600px) {
-  .portfolio-layout,
-  .portfolio-layout.experience-layout {
-    padding: 24px 16px 32px;
-  }
+        <address class="contact-grid">
 
-  .contact-footer {
-    padding: 0 16px 24px;
-  }
+          <div class="contact-item">
+            ${icon("email")}
+            <div>
+              <span class="contact-label">Email</span>
+              <a class="contact-value"
+                 href="mailto:didar.mist@gmail.com">
+                didar.mist@gmail.com
+              </a>
+            </div>
+          </div>
 
-  .contact-panel {
-    padding: 20px;
-  }
+          <div class="contact-item">
+            ${icon("phone")}
+            <div>
+              <span class="contact-label">Mobile</span>
+              <a class="contact-value"
+                 href="tel:+64277778914">
+                027 777 8914
+              </a>
+            </div>
+          </div>
 
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-}
+          <div class="contact-item">
+            ${icon("linkedin")}
+            <div>
+              <span class="contact-label">LinkedIn</span>
+              <a class="contact-value"
+                 href="https://www.linkedin.com/in/didarmist">
+                View professional profile
+              </a>
+            </div>
+          </div>
 
-/* ACCESSIBILITY */
+          <div class="contact-item">
+            ${icon("location")}
+            <div>
+              <span class="contact-label">Location</span>
+              <div class="contact-value">
+                Mount Roskill, Auckland 1041,<br>
+                New Zealand
+              </div>
+            </div>
+          </div>
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
+        </address>
 
-/* PRINT */
-
-@media print {
-  .contact-footer {
-    padding: 0;
-    margin-top: 20px;
-    break-inside: avoid;
-  }
-}
+      </div>
+    `;
+  });
+})();
