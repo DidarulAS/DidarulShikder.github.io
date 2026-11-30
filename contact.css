@@ -1,0 +1,139 @@
+/* SHARED TWO-COLUMN PORTFOLIO LAYOUT */
+
+.portfolio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+.portfolio-layout > main {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* CONTACT CARD */
+
+.contact-sidebar {
+  min-width: 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #dce4ed;
+  border-radius: 12px;
+  color: #24364a;
+}
+
+.contact-sidebar h2 {
+  margin: 0 0 20px;
+  color: #173b60;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.contact-sidebar address {
+  display: grid;
+  gap: 18px;
+  font-style: normal;
+}
+
+.contact-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+
+.contact-icon {
+  width: 19px;
+  height: 19px;
+  margin-top: 3px;
+  color: #173b60;
+}
+
+.contact-label {
+  display: block;
+  margin-bottom: 3px;
+  color: #173b60;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.contact-value {
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.contact-sidebar a {
+  color: #1765b5;
+  text-underline-offset: 3px;
+}
+
+.contact-sidebar a:hover {
+  color: #0b192e;
+}
+
+.contact-sidebar a:focus-visible {
+  outline: 3px solid #72b9ff;
+  outline-offset: 3px;
+}
+
+/* MAP: FULL AVAILABLE WIDTH OF THE CONTACT CARD */
+
+.contact-map {
+  margin-top: 20px;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 1px solid #dce4ed;
+  border-radius: 9px;
+  background: #f5f7fa;
+}
+
+.contact-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* MOBILE AND TABLET */
+
+@media (max-width: 900px) {
+  .portfolio-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 16px 36px;
+  }
+
+  .contact-map iframe {
+    height: 260px;
+  }
+}
+
+/* PRINT */
+
+@media print {
+  .portfolio-layout {
+    display: block;
+    padding: 0;
+  }
+
+  .contact-sidebar {
+    margin-top: 20px;
+    break-inside: avoid;
+  }
+
+  .contact-map {
+    display: none;
+  }
+}
