@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Experience | DAS Engineering Portfolio</title>
 
   <style>
@@ -12,7 +13,7 @@
 
     body {
       margin: 0;
-      font: 16px/1.7 system-ui, sans-serif;
+      font: 16px/1.6 system-ui, sans-serif;
       color: #24364a;
       background: #f5f7fa;
     }
@@ -26,14 +27,17 @@
     main {
       max-width: 1100px;
       margin: auto;
-      padding: 24px;
+      padding-inline: 24px;
     }
+
+    /* NAVIGATION */
 
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
       align-items: center;
+      gap: 12px 20px;
+      padding-block: 18px;
     }
 
     nav strong {
@@ -46,102 +50,115 @@
     }
 
     nav a:hover,
-    nav a:focus-visible {
-      color: white;
-      text-decoration: underline;
-    }
-
     nav a[aria-current="page"] {
       color: white;
       text-decoration: underline;
       text-underline-offset: 5px;
     }
 
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #72b9ff;
+      outline-offset: 4px;
+    }
+
+    /* PAGE LAYOUT */
+
     main {
-      padding-top: 55px;
-      padding-bottom: 55px;
+      padding-block: 36px 48px;
     }
 
     h1 {
       color: #102a47;
-      font-size: clamp(32px, 5vw, 48px);
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.2;
+      margin: 0 0 14px;
     }
 
-    h2 {
-      color: #173b60;
-      margin-top: 0;
+    .page-intro {
+      max-width: 850px;
+      margin: 0 0 26px;
+      color: #52657a;
     }
 
     a {
       color: #1765b5;
     }
 
-    /* Experience cards */
+    /* EXPERIENCE CARDS */
+
     .card {
       background: white;
       border: 1px solid #dce4ed;
       border-radius: 12px;
       padding: 24px;
-      margin: 18px 0;
+      margin-bottom: 16px;
     }
 
-    /* Job title left, company logos right */
-    .card-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 12px;
+    /*
+      The title, company and dates share one column.
+      Logos occupy a separate column and cannot create
+      gaps between those lines of text.
+    */
+
+    .job-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 12px 24px;
+      margin-bottom: 14px;
     }
 
-    .card-heading h2 {
-      flex: 1 1 auto;
+    .job-info {
       min-width: 0;
+    }
+
+    .job-info h2 {
+      color: #173b60;
+      font-size: clamp(21px, 3vw, 25px);
+      font-weight: 750;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+
+    .job-info p {
+      line-height: 1.45;
       margin: 0;
     }
 
-    .card li {
-      margin-bottom: 8px;
+    .job-info .job-company {
+      margin-bottom: 6px;
     }
 
-    /* Company website links */
+    .job-dates {
+      display: grid;
+      gap: 2px;
+    }
+
+    /* COMPANY WEBSITE LINKS */
+
     .company-link {
       color: #173b60;
       font-weight: 700;
       text-decoration: underline;
       text-decoration-color: #9ab9d8;
-      text-underline-offset: 4px;
-      border-radius: 4px;
-      transition:
-        background-color 0.15s,
-        color 0.15s,
-        text-decoration-color 0.15s;
+      text-underline-offset: 3px;
+      border-radius: 3px;
     }
 
-    /* Mouse hover: highlight only, no blue border */
     .company-link:hover {
       color: #0b192e;
-      background-color: #dcecff;
+      background: #dcecff;
       text-decoration-color: #1765b5;
     }
 
-    /* Visible focus indicator for keyboard navigation */
-    .company-link:focus-visible {
-      color: #0b192e;
-      background-color: #dcecff;
-      outline: 2px solid #1765b5;
-      outline-offset: 3px;
-    }
+    /* COMPANY LOGOS */
 
-    /* Company logo container */
     .company-logos {
       display: flex;
-      flex: 0 0 auto;
-      flex-direction: row;
-      flex-wrap: nowrap;
+      align-items: flex-start;
       justify-content: flex-end;
-      align-items: center;
-      gap: 16px;
+      gap: 12px;
       max-width: 100%;
     }
 
@@ -153,45 +170,59 @@
       object-fit: contain;
     }
 
-    /* Matrix Security */
     .logo-matrix {
-      width: 220px;
+      width: 175px;
+      max-height: 70px;
     }
 
-    /* Bergen Engines: larger logo on navy background */
     .logo-bergen {
-      width: 210px;
-      height: 90px;
-      padding: 8px;
+      width: 165px;
+      height: 70px;
+      padding: 7px;
       background: #0b192e;
       border-radius: 6px;
     }
 
-    /* Rolls-Royce: preserve the vertical logo shape */
     .logo-rolls-royce {
-      width: 70px;
-      height: 110px;
+      width: 45px;
+      height: 70px;
     }
 
-    /* Dana Engineers: enlarge the wide horizontal logo */
     .logo-dana {
-      width: 300px;
+      width: 210px;
+      max-height: 70px;
     }
 
-    /*
-      Aggreko: display the complete square PNG.
-      No fixed-height container or overflow clipping.
-    */
     .logo-aggreko {
-      width: 180px;
-      height: auto;
+      width: 75px;
+      height: 75px;
     }
 
-    /* More / Less buttons */
+    /* EXPERIENCE POINTS */
+
+    .card ul {
+      margin: 0;
+      padding-left: 21px;
+    }
+
+    .card ul + ul {
+      margin-top: 7px;
+    }
+
+    .card li {
+      margin-bottom: 7px;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* MORE / LESS BUTTONS */
+
     .more-button {
       display: block;
       width: fit-content;
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 0;
       border: 0;
       background: none;
@@ -206,74 +237,117 @@
       text-underline-offset: 3px;
     }
 
-    .more-button:focus-visible {
-      outline: 2px solid #1765b5;
-      outline-offset: 4px;
-      border-radius: 2px;
-    }
-
     [hidden] {
       display: none !important;
     }
 
-    /* Mobile layout */
+    .back-link {
+      margin: 24px 0 0;
+    }
+
+    /* MOBILE LAYOUT */
+
     @media (max-width: 650px) {
       nav,
       main {
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-inline: 16px;
+      }
+
+      nav strong {
+        flex-basis: 100%;
+      }
+
+      main {
+        padding-block: 26px 36px;
       }
 
       .card {
         padding: 18px;
       }
 
-      .card-heading {
-        flex-direction: column;
-        align-items: stretch;
+      .job-header {
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
       }
 
       .company-logos {
-        align-self: flex-end;
-        width: 100%;
-        gap: 12px;
+        justify-content: flex-start;
+        flex-wrap: wrap;
       }
 
       .logo-matrix {
-        width: min(200px, 100%);
+        width: 150px;
       }
 
       .logo-bergen {
-        width: min(190px, 65%);
-        height: 80px;
+        width: 145px;
+        height: 60px;
       }
 
       .logo-rolls-royce {
-        width: min(60px, 25%);
-        height: 95px;
+        width: 39px;
+        height: 60px;
       }
 
       .logo-dana {
-        width: min(270px, 100%);
+        width: 180px;
       }
 
       .logo-aggreko {
-        width: min(150px, 100%);
+        width: 65px;
+        height: 65px;
+      }
+    }
+
+    /* PRINT LAYOUT */
+
+    @media print {
+      body {
+        background: white;
+        color: black;
+        font-size: 10pt;
+      }
+
+      header,
+      .more-button,
+      .back-link {
+        display: none;
+      }
+
+      main {
+        max-width: none;
+        padding: 0;
+      }
+
+      .card {
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+
+      .job-header {
+        break-inside: avoid;
+      }
+
+      .company-link {
+        color: black;
+        text-decoration: none;
       }
     }
   </style>
 </head>
 
 <body>
+
+  <!-- HEADER AND NAVIGATION -->
+
   <header>
     <nav aria-label="Main navigation">
       <strong>ENGINEERING PORTFOLIO</strong>
 
       <a href="index.html">Home</a>
       <a href="experience.html" aria-current="page">Experience</a>
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#skills">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
       <a href="education.html">Education</a>
       <a href="index.html#documents">Documents</a>
       <a href="index.html#contact">Contact</a>
@@ -281,37 +355,47 @@
   </header>
 
   <main>
+
     <h1>Professional Experience</h1>
 
-    <p>
+    <p class="page-intro">
       Electrical engineering professional with more than 14 years of
       overseas experience in power generation, electrical field service,
       installation, commissioning, maintenance and troubleshooting,
       alongside current monitoring-centre experience in New Zealand.
     </p>
 
-    <!-- MATRIX SECURITY GROUP -->
+
+    <!-- 1. MATRIX SECURITY GROUP -->
+
     <article class="card">
-      <div class="card-heading">
-        <h2>Monitoring Intelligence Centre Operator</h2>
+
+      <div class="job-header">
+
+        <div class="job-info">
+          <h2>Monitoring Intelligence Centre Operator</h2>
+
+          <p class="job-company">
+            <a class="company-link"
+               href="https://matrixsecurity.co.nz/"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Opens in a new tab">Matrix Security Group Ltd</a>
+            | New Zealand
+          </p>
+
+          <div class="job-dates">
+            <p>July 2026–Present</p>
+          </div>
+        </div>
 
         <div class="company-logos">
           <img class="company-logo logo-matrix"
                src="matrix.png"
                alt="Matrix Security">
         </div>
+
       </div>
-
-      <p>
-        <a class="company-link"
-           href="https://matrixsecurity.co.nz/"
-           target="_blank"
-           rel="noopener noreferrer"
-           title="Opens in a new tab">Matrix Security Group Ltd</a>
-        | New Zealand
-      </p>
-
-      <p>July 2026–Present</p>
 
       <ul>
         <li>
@@ -341,12 +425,48 @@
               aria-controls="matrix-extra"
               aria-expanded="true"
               hidden>Less…</button>
+
     </article>
 
-    <!-- ROLLS-ROYCE / BERGEN ENGINES / LANGLEY HOLDINGS -->
+
+    <!-- 2. ROLLS-ROYCE / BERGEN ENGINES / LANGLEY HOLDINGS -->
+
     <article class="card">
-      <div class="card-heading">
-        <h2>Senior Field Service Engineer</h2>
+
+      <div class="job-header">
+
+        <div class="job-info">
+          <h2>Senior Field Service Engineer</h2>
+
+          <p class="job-company">
+            <a class="company-link"
+               href="https://www.bergenengines.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Opens in a new tab">Bergen Engines Bangladesh</a>
+            | Bangladesh
+          </p>
+
+          <div class="job-dates">
+            <p>
+              <a class="company-link"
+                 href="https://www.rolls-royce.com/products-and-services/power-systems"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 title="Opens in a new tab">Rolls-Royce Power Systems AG</a>:
+              May 2015–December 2021
+            </p>
+
+            <p>
+              <a class="company-link"
+                 href="https://www.langleyholdings.com/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 title="Opens in a new tab">Langley Holdings plc</a>:
+              January 2022–June 2025
+            </p>
+          </div>
+        </div>
 
         <div class="company-logos">
           <img class="company-logo logo-bergen"
@@ -357,32 +477,8 @@
                src="rolls-royce.svg"
                alt="Rolls-Royce">
         </div>
+
       </div>
-
-      <p>
-        <a class="company-link"
-           href="https://www.bergenengines.com/"
-           target="_blank"
-           rel="noopener noreferrer"
-           title="Opens in a new tab">Bergen Engines Bangladesh</a>
-        | Bangladesh
-      </p>
-
-      <p>
-        <a class="company-link"
-           href="https://www.rolls-royce.com/products-and-services/power-systems"
-           target="_blank"
-           rel="noopener noreferrer"
-           title="Opens in a new tab">Rolls-Royce Power Systems AG</a>:
-        May 2015–December 2021
-        <br>
-        <a class="company-link"
-           href="https://www.langleyholdings.com/"
-           target="_blank"
-           rel="noopener noreferrer"
-           title="Opens in a new tab">Langley Holdings plc</a>:
-        January 2022–June 2025
-      </p>
 
       <ul>
         <li>
@@ -465,30 +561,40 @@
               aria-controls="bergen-extra"
               aria-expanded="true"
               hidden>Less…</button>
+
     </article>
 
-    <!-- DANA ENGINEERS INTERNATIONAL -->
+
+    <!-- 3. DANA ENGINEERS INTERNATIONAL -->
+
     <article class="card">
-      <div class="card-heading">
-        <h2>Service Engineer</h2>
+
+      <div class="job-header">
+
+        <div class="job-info">
+          <h2>Service Engineer</h2>
+
+          <p class="job-company">
+            <a class="company-link"
+               href="https://www.danagrpbd.com/concern-details/dana-engineers-international-ltd"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Opens in a new tab">Dana Engineers International Ltd</a>
+            | Bangladesh
+          </p>
+
+          <div class="job-dates">
+            <p>January 2014–April 2015</p>
+          </div>
+        </div>
 
         <div class="company-logos">
           <img class="company-logo logo-dana"
                src="dana-engineers.webp"
                alt="Dana Engineers International Ltd">
         </div>
+
       </div>
-
-      <p>
-        <a class="company-link"
-           href="https://www.danagrpbd.com/concern-details/dana-engineers-international-ltd"
-           target="_blank"
-           rel="noopener noreferrer"
-           title="Opens in a new tab">Dana Engineers International Ltd</a>
-        | Bangladesh
-      </p>
-
-      <p>January 2014–April 2015</p>
 
       <ul>
         <li>
@@ -522,30 +628,40 @@
               aria-controls="dana-extra"
               aria-expanded="true"
               hidden>Less…</button>
+
     </article>
 
-    <!-- AGGREKO -->
+
+    <!-- 4. AGGREKO -->
+
     <article class="card">
-      <div class="card-heading">
-        <h2>Senior Electrical Engineer</h2>
+
+      <div class="job-header">
+
+        <div class="job-info">
+          <h2>Senior Electrical Engineer</h2>
+
+          <p class="job-company">
+            <a class="company-link"
+               href="https://www.aggreko.com/en-ae"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Opens in a new tab">Aggreko International Power Plant</a>
+            | Bangladesh
+          </p>
+
+          <div class="job-dates">
+            <p>July 2010–December 2013</p>
+          </div>
+        </div>
 
         <div class="company-logos">
           <img class="company-logo logo-aggreko"
                src="aggreko.png"
                alt="Aggreko">
         </div>
+
       </div>
-
-      <p>
-        <a class="company-link"
-           href="https://www.aggreko.com/en-ae"
-           target="_blank"
-           rel="noopener noreferrer"
-           title="Opens in a new tab">Aggreko International Power Plant</a>
-        | Bangladesh
-      </p>
-
-      <p>July 2010–December 2013</p>
 
       <ul>
         <li>
@@ -576,37 +692,80 @@
               aria-controls="aggreko-extra"
               aria-expanded="true"
               hidden>Less…</button>
+
     </article>
 
-    <p><a href="index.html">← Back to homepage</a></p>
+
+    <p class="back-link">
+      <a href="index.html">← Back to homepage</a>
+    </p>
+
   </main>
 
+
+  <!-- MORE / LESS AND PRINT SUPPORT -->
+
   <script>
-    document.querySelectorAll('.more-button').forEach(button => {
+    const experienceButtons = [
+      ...document.querySelectorAll(".more-button")
+    ];
+
+    function setExpanded(button, expanded) {
       const extra = document.getElementById(
-        button.getAttribute('aria-controls')
+        button.getAttribute("aria-controls")
       );
 
       if (!extra) return;
 
-      function setExpanded(expanded) {
-        extra.hidden = !expanded;
-        button.setAttribute('aria-expanded', String(expanded));
-        button.textContent = expanded ? 'Less…' : 'More…';
-      }
+      extra.hidden = !expanded;
+      button.setAttribute("aria-expanded", String(expanded));
+      button.textContent = expanded ? "Less…" : "More…";
+    }
 
-      // Initially show only the first two points.
-      setExpanded(false);
+    experienceButtons.forEach(button => {
+      const extra = document.getElementById(
+        button.getAttribute("aria-controls")
+      );
+
+      if (!extra) return;
+
+      // Initially show only the first two experience points.
+      setExpanded(button, false);
       button.hidden = false;
 
-      // Expand or collapse this card independently.
-      button.addEventListener('click', () => {
+      button.addEventListener("click", () => {
         const expanded =
-          button.getAttribute('aria-expanded') === 'true';
+          button.getAttribute("aria-expanded") === "true";
 
-        setExpanded(!expanded);
+        setExpanded(button, !expanded);
       });
     });
+
+    // Include all experience points when printing.
+    let previousPrintState = null;
+
+    window.addEventListener("beforeprint", () => {
+      if (previousPrintState !== null) return;
+
+      previousPrintState = experienceButtons.map(button =>
+        button.getAttribute("aria-expanded") === "true"
+      );
+
+      experienceButtons.forEach(button => {
+        setExpanded(button, true);
+      });
+    });
+
+    window.addEventListener("afterprint", () => {
+      if (previousPrintState === null) return;
+
+      experienceButtons.forEach((button, index) => {
+        setExpanded(button, previousPrintState[index]);
+      });
+
+      previousPrintState = null;
+    });
   </script>
+
 </body>
 </html>
