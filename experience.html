@@ -6,9 +6,16 @@
 
   <title>Experience | DAS Engineering Portfolio</title>
 
+  <meta name="description"
+        content="Professional experience in electrical engineering, power generation, industrial automation, commissioning and monitoring operations.">
+
   <style>
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -18,30 +25,30 @@
       background: #f5f7fa;
     }
 
+    a {
+      color: #1765b5;
+    }
+
+    /* HEADER AND NAVIGATION */
+
     header {
       background: #0b192e;
       color: white;
     }
-
-    nav,
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding-inline: 24px;
-    }
-
-    /* NAVIGATION */
 
     nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 12px 20px;
-      padding-block: 18px;
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 24px;
     }
 
     nav strong {
       margin-right: auto;
+      font-size: 15px;
     }
 
     nav a {
@@ -62,50 +69,42 @@
       outline-offset: 4px;
     }
 
-    /* PAGE LAYOUT */
-
-    main {
-      padding-block: 36px 48px;
-    }
+    /* PAGE TITLE */
 
     h1 {
       color: #102a47;
-      font-size: clamp(32px, 5vw, 46px);
+      font-size: clamp(30px, 4vw, 42px);
       line-height: 1.2;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
     }
 
     .page-intro {
       max-width: 850px;
-      margin: 0 0 26px;
+      margin: 0 0 24px;
       color: #52657a;
-    }
-
-    a {
-      color: #1765b5;
     }
 
     /* EXPERIENCE CARDS */
 
     .card {
+      min-width: 0;
       background: white;
       border: 1px solid #dce4ed;
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
       margin-bottom: 16px;
     }
 
     /*
-      The title, company and dates share one column.
-      Logos occupy a separate column and cannot create
-      gaps between those lines of text.
+      Job information stays together on the left.
+      Company logos occupy a separate column.
     */
 
     .job-header {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: start;
-      gap: 12px 24px;
+      gap: 12px 18px;
       margin-bottom: 14px;
     }
 
@@ -115,7 +114,7 @@
 
     .job-info h2 {
       color: #173b60;
-      font-size: clamp(21px, 3vw, 25px);
+      font-size: clamp(20px, 2.5vw, 24px);
       font-weight: 750;
       line-height: 1.25;
       margin: 0 0 8px;
@@ -133,9 +132,10 @@
     .job-dates {
       display: grid;
       gap: 2px;
+      font-size: 15px;
     }
 
-    /* COMPANY WEBSITE LINKS */
+    /* COMPANY LINKS */
 
     .company-link {
       color: #173b60;
@@ -158,7 +158,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: flex-end;
-      gap: 12px;
+      gap: 10px;
       max-width: 100%;
     }
 
@@ -171,31 +171,31 @@
     }
 
     .logo-matrix {
-      width: 175px;
-      max-height: 70px;
+      width: 145px;
+      max-height: 60px;
     }
 
     .logo-bergen {
-      width: 165px;
-      height: 70px;
-      padding: 7px;
+      width: 140px;
+      height: 60px;
+      padding: 6px;
       background: #0b192e;
       border-radius: 6px;
     }
 
     .logo-rolls-royce {
-      width: 45px;
-      height: 70px;
+      width: 39px;
+      height: 60px;
     }
 
     .logo-dana {
-      width: 210px;
-      max-height: 70px;
+      width: 165px;
+      max-height: 60px;
     }
 
     .logo-aggreko {
-      width: 75px;
-      height: 75px;
+      width: 65px;
+      height: 65px;
     }
 
     /* EXPERIENCE POINTS */
@@ -245,20 +245,25 @@
       margin: 24px 0 0;
     }
 
-    /* MOBILE LAYOUT */
+    /* FOOTER */
+
+    footer {
+      background: #0b192e;
+      color: white;
+      padding: 22px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* MOBILE */
 
     @media (max-width: 650px) {
-      nav,
-      main {
+      nav {
         padding-inline: 16px;
       }
 
       nav strong {
         flex-basis: 100%;
-      }
-
-      main {
-        padding-block: 26px 36px;
       }
 
       .card {
@@ -267,39 +272,16 @@
 
       .job-header {
         grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
+        gap: 10px;
       }
 
       .company-logos {
         justify-content: flex-start;
         flex-wrap: wrap;
       }
-
-      .logo-matrix {
-        width: 150px;
-      }
-
-      .logo-bergen {
-        width: 145px;
-        height: 60px;
-      }
-
-      .logo-rolls-royce {
-        width: 39px;
-        height: 60px;
-      }
-
-      .logo-dana {
-        width: 180px;
-      }
-
-      .logo-aggreko {
-        width: 65px;
-        height: 65px;
-      }
     }
 
-    /* PRINT LAYOUT */
+    /* PRINT */
 
     @media print {
       body {
@@ -309,14 +291,15 @@
       }
 
       header,
+      footer,
       .more-button,
       .back-link {
         display: none;
       }
 
-      main {
-        max-width: none;
-        padding: 0;
+      h1 {
+        color: black;
+        font-size: 22pt;
       }
 
       .card {
@@ -333,377 +316,537 @@
         text-decoration: none;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
   </style>
+
+  <!-- SHARED CONTACT SIDEBAR STYLES -->
+  <link rel="stylesheet" href="contact.css">
+
+  <!-- SHARED CONTACT DETAILS AND GOOGLE MAP -->
+  <script src="contact.js" defer></script>
+
 </head>
 
 <body>
 
-  <!-- HEADER AND NAVIGATION -->
+  <!-- HEADER -->
 
   <header>
     <nav aria-label="Main navigation">
+
       <strong>ENGINEERING PORTFOLIO</strong>
 
       <a href="index.html">Home</a>
-      <a href="experience.html" aria-current="page">Experience</a>
+
+      <a href="experience.html"
+         aria-current="page">Experience</a>
+
       <a href="projects.html">Projects</a>
+
       <a href="skills.html">Skills</a>
+
       <a href="education.html">Education</a>
+
       <a href="index.html#documents">Documents</a>
-      <a href="index.html#contact">Contact</a>
+
+      <a href="#contact">Contact</a>
+
     </nav>
   </header>
 
-  <main>
 
-    <h1>Professional Experience</h1>
+  <!--
+    PAGE LAYOUT
 
-    <p class="page-intro">
-      Electrical engineering professional with more than 14 years of
-      overseas experience in power generation, electrical field service,
-      installation, commissioning, maintenance and troubleshooting,
-      alongside current monitoring-centre experience in New Zealand.
-    </p>
+    LEFT:  Professional Experience
+    RIGHT: Shared Contact sidebar and Google Map
+  -->
 
-
-    <!-- 1. MATRIX SECURITY GROUP -->
-
-    <article class="card">
-
-      <div class="job-header">
-
-        <div class="job-info">
-          <h2>Monitoring Intelligence Centre Operator</h2>
-
-          <p class="job-company">
-            <a class="company-link"
-               href="https://matrixsecurity.co.nz/"
-               target="_blank"
-               rel="noopener noreferrer"
-               title="Opens in a new tab">Matrix Security Group Ltd</a>
-            | New Zealand
-          </p>
-
-          <div class="job-dates">
-            <p>July 2026–Present</p>
-          </div>
-        </div>
-
-        <div class="company-logos">
-          <img class="company-logo logo-matrix"
-               src="matrix.png"
-               alt="Matrix Security">
-        </div>
-
-      </div>
-
-      <ul>
-        <li>
-          Monitor and assess alarm, video, access-control and related
-          system events in a 24/7 operational environment.
-        </li>
-        <li>
-          Analyse and prioritise events using established procedures,
-          customer instructions, video verification and AI-assisted tools.
-        </li>
-      </ul>
-
-      <ul id="matrix-extra">
-        <li>
-          Identify recurring false alarms, system issues and operational
-          risks, and escalate them for technical or operational review.
-        </li>
-        <li>
-          Coordinate responses with customers, patrol teams, technical
-          teams and emergency services while maintaining accurate
-          incident records.
-        </li>
-      </ul>
-
-      <button class="more-button"
-              type="button"
-              aria-controls="matrix-extra"
-              aria-expanded="true"
-              hidden>Less…</button>
-
-    </article>
+  <div class="portfolio-layout">
 
 
-    <!-- 2. ROLLS-ROYCE / BERGEN ENGINES / LANGLEY HOLDINGS -->
+    <!-- LEFT COLUMN -->
 
-    <article class="card">
+    <main id="main-content">
 
-      <div class="job-header">
+      <h1>Professional Experience</h1>
 
-        <div class="job-info">
-          <h2>Senior Field Service Engineer</h2>
+      <p class="page-intro">
+        Electrical engineering professional with more than 14 years of
+        overseas experience in power generation, electrical field service,
+        installation, commissioning, maintenance and troubleshooting,
+        alongside current monitoring-centre experience in New Zealand.
+      </p>
 
-          <p class="job-company">
-            <a class="company-link"
-               href="https://www.bergenengines.com/"
-               target="_blank"
-               rel="noopener noreferrer"
-               title="Opens in a new tab">Bergen Engines Bangladesh</a>
-            | Bangladesh
-          </p>
 
-          <div class="job-dates">
-            <p>
+      <!-- 1. MATRIX SECURITY GROUP -->
+
+      <article class="card">
+
+        <div class="job-header">
+
+          <div class="job-info">
+
+            <h2>Monitoring Intelligence Centre Operator</h2>
+
+            <p class="job-company">
               <a class="company-link"
-                 href="https://www.rolls-royce.com/products-and-services/power-systems"
+                 href="https://matrixsecurity.co.nz/"
                  target="_blank"
-                 rel="noopener noreferrer"
-                 title="Opens in a new tab">Rolls-Royce Power Systems AG</a>:
-              May 2015–December 2021
+                 rel="noopener noreferrer">
+                Matrix Security Group Ltd
+              </a>
+              | New Zealand
             </p>
 
-            <p>
+            <div class="job-dates">
+              <p>July 2026–Present</p>
+            </div>
+
+          </div>
+
+          <div class="company-logos">
+
+            <img
+              class="company-logo logo-matrix"
+              src="matrix.png"
+              alt="Matrix Security">
+
+          </div>
+
+        </div>
+
+        <ul>
+
+          <li>
+            Monitor and assess alarm, video, access-control and related
+            system events in a 24/7 operational environment.
+          </li>
+
+          <li>
+            Analyse and prioritise events using established procedures,
+            customer instructions, video verification and AI-assisted tools.
+          </li>
+
+        </ul>
+
+        <ul id="matrix-extra">
+
+          <li>
+            Identify recurring false alarms, system issues and operational
+            risks, and escalate them for technical or operational review.
+          </li>
+
+          <li>
+            Coordinate responses with customers, patrol teams, technical
+            teams and emergency services while maintaining accurate
+            incident records.
+          </li>
+
+        </ul>
+
+        <button
+          class="more-button"
+          type="button"
+          aria-controls="matrix-extra"
+          aria-expanded="true"
+          hidden>
+          Less…
+        </button>
+
+      </article>
+
+
+      <!-- 2. BERGEN ENGINES / ROLLS-ROYCE / LANGLEY -->
+
+      <article class="card">
+
+        <div class="job-header">
+
+          <div class="job-info">
+
+            <h2>Senior Field Service Engineer</h2>
+
+            <p class="job-company">
+
               <a class="company-link"
-                 href="https://www.langleyholdings.com/"
+                 href="https://www.bergenengines.com/"
                  target="_blank"
-                 rel="noopener noreferrer"
-                 title="Opens in a new tab">Langley Holdings plc</a>:
-              January 2022–June 2025
+                 rel="noopener noreferrer">
+                Bergen Engines Bangladesh
+              </a>
+
+              | Bangladesh
+
             </p>
+
+            <div class="job-dates">
+
+              <p>
+                <a class="company-link"
+                   href="https://www.rolls-royce.com/products-and-services/power-systems"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  Rolls-Royce Power Systems AG
+                </a>:
+                May 2015–December 2021
+              </p>
+
+              <p>
+                <a class="company-link"
+                   href="https://www.langleyholdings.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  Langley Holdings plc
+                </a>:
+                January 2022–June 2025
+              </p>
+
+            </div>
+
           </div>
-        </div>
 
-        <div class="company-logos">
-          <img class="company-logo logo-bergen"
-               src="bergen.svg"
-               alt="Bergen Engines">
+          <div class="company-logos">
 
-          <img class="company-logo logo-rolls-royce"
-               src="rolls-royce.svg"
-               alt="Rolls-Royce">
-        </div>
+            <img
+              class="company-logo logo-bergen"
+              src="bergen.svg"
+              alt="Bergen Engines">
 
-      </div>
+            <img
+              class="company-logo logo-rolls-royce"
+              src="rolls-royce.svg"
+              alt="Rolls-Royce">
 
-      <ul>
-        <li>
-          Delivered electrical field service engineering, installation,
-          commissioning, preventive and corrective maintenance,
-          root-cause analysis and fault diagnosis of Bergen medium-speed
-          power-generation units (7 MW and 9.3 MW), including generator
-          electrical, automation, protection and auxiliary systems.
-        </li>
-        <li>
-          Performed electrical installation, testing, commissioning and
-          troubleshooting of 11 kV alternators, HV/LV switchgear,
-          generator circuit breakers, motor control cabinets (MCCs),
-          electrical control panels, power/control wiring, cable
-          terminations and earthing systems.
-        </li>
-      </ul>
-
-      <ul id="bergen-extra">
-        <li>
-          Programmed, configured, commissioned and troubleshot Siemens
-          SIMATIC S7-300/1200/1500 and WAGO PLC systems, including
-          ladder/FBD logic, hardware configuration, I/O diagnostics,
-          control logic modifications, interlocks, permissive logic
-          and sequential control.
-        </li>
-        <li>
-          Installed, configured, integrated and troubleshot Siemens
-          WinCC and industrial SCADA/HMI systems, including process
-          visualisation, alarm/event management, data acquisition,
-          PLC communication interfaces and plant control integration.
-        </li>
-        <li>
-          Configured, commissioned, tested and troubleshot DEIF AGC-4,
-          PPU-2/PPU-3 and Woodward generator control systems, including
-          automatic/manual synchronisation, dead-bus closing, generator
-          circuit-breaker control, active/reactive load sharing and
-          power management.
-        </li>
-        <li>
-          Performed testing, commissioning and fault diagnosis of
-          generator protection systems, including overcurrent,
-          differential, reverse power, earth-fault, over/undervoltage,
-          over/underfrequency, negative-sequence and loss-of-excitation
-          protection relays.
-        </li>
-        <li>
-          Configured, parameterised, commissioned and troubleshot ABB
-          UNITROL 1020 and Leroy-Somer D700 automatic voltage regulators
-          (AVRs), generator excitation systems and Woodward 723/723PLUS
-          electronic governors, including voltage regulation, reactive
-          power control, engine speed regulation and actuator control.
-        </li>
-        <li>
-          Performed instrumentation calibration, loop checking, signal
-          verification, functional testing and troubleshooting of PT100
-          temperature sensors, pressure transmitters, speed sensors,
-          motor control circuits, industrial air compressors and
-          associated power-plant auxiliary control systems.
-        </li>
-        <li>
-          Provided electrical commissioning and technical support for
-          75 MW, 113 MW and 150 MW power-generation projects, including
-          installation verification, insulation resistance testing,
-          phase-sequence verification, functional testing, generator
-          breaker checks, fault rectification and plant start-up support,
-          applying HV/LV isolation and permit-to-work procedures.
-        </li>
-        <li>
-          Served as Electrical Technical Adviser for a 108 MW HFO power
-          plant, providing specialist support in complex electrical
-          fault diagnosis, preventive maintenance, equipment reliability,
-          technical recommendations and coordination with operations,
-          maintenance and customer teams to minimise unplanned downtime.
-        </li>
-      </ul>
-
-      <button class="more-button"
-              type="button"
-              aria-controls="bergen-extra"
-              aria-expanded="true"
-              hidden>Less…</button>
-
-    </article>
-
-
-    <!-- 3. DANA ENGINEERS INTERNATIONAL -->
-
-    <article class="card">
-
-      <div class="job-header">
-
-        <div class="job-info">
-          <h2>Service Engineer</h2>
-
-          <p class="job-company">
-            <a class="company-link"
-               href="https://www.danagrpbd.com/concern-details/dana-engineers-international-ltd"
-               target="_blank"
-               rel="noopener noreferrer"
-               title="Opens in a new tab">Dana Engineers International Ltd</a>
-            | Bangladesh
-          </p>
-
-          <div class="job-dates">
-            <p>January 2014–April 2015</p>
           </div>
+
         </div>
 
-        <div class="company-logos">
-          <img class="company-logo logo-dana"
-               src="dana-engineers.webp"
-               alt="Dana Engineers International Ltd">
-        </div>
+        <ul>
 
-      </div>
+          <li>
+            Delivered electrical field service engineering, installation,
+            commissioning, preventive and corrective maintenance,
+            root-cause analysis and fault diagnosis of Bergen medium-speed
+            power-generation units (7 MW and 9.3 MW), including generator
+            electrical, automation, protection and auxiliary systems.
+          </li>
 
-      <ul>
-        <li>
-          Maintained and troubleshot GE/Waukesha 1100 kW,
-          1250 kVA gas generators.
-        </li>
-        <li>
-          Worked with Siemens S7-300/1200, Allen-Bradley SLC 500,
-          WAGO, Delta and Schneider Electric PLC systems.
-        </li>
-      </ul>
+          <li>
+            Performed electrical installation, testing, commissioning and
+            troubleshooting of 11 kV alternators, HV/LV switchgear,
+            generator circuit breakers, motor control cabinets (MCCs),
+            electrical control panels, power/control wiring, cable
+            terminations and earthing systems.
+          </li>
 
-      <ul id="dana-extra">
-        <li>
-          Supported Siemens, DEIF and GE FANUC HMI/interface
-          controllers, including installation, commissioning
-          and operation.
-        </li>
-        <li>
-          Upgraded device programs to customer requirements and
-          commissioned new control-panel systems.
-        </li>
-        <li>
-          Performed basic troubleshooting and repair of electrical
-          control units and devices.
-        </li>
-      </ul>
+        </ul>
 
-      <button class="more-button"
-              type="button"
-              aria-controls="dana-extra"
-              aria-expanded="true"
-              hidden>Less…</button>
+        <ul id="bergen-extra">
 
-    </article>
+          <li>
+            Programmed, configured, commissioned and troubleshot Siemens
+            SIMATIC S7-300/1200/1500 and WAGO PLC systems, including
+            ladder/FBD logic, hardware configuration, I/O diagnostics,
+            control logic modifications, interlocks, permissive logic
+            and sequential control.
+          </li>
+
+          <li>
+            Installed, configured, integrated and troubleshot Siemens
+            WinCC and industrial SCADA/HMI systems, including process
+            visualisation, alarm/event management, data acquisition,
+            PLC communication interfaces and plant control integration.
+          </li>
+
+          <li>
+            Configured, commissioned, tested and troubleshot DEIF AGC-4,
+            PPU-2/PPU-3 and Woodward generator control systems, including
+            automatic/manual synchronisation, dead-bus closing, generator
+            circuit-breaker control, active/reactive load sharing and
+            power management.
+          </li>
+
+          <li>
+            Performed testing, commissioning and fault diagnosis of
+            generator protection systems, including overcurrent,
+            differential, reverse power, earth-fault, over/undervoltage,
+            over/underfrequency, negative-sequence and loss-of-excitation
+            protection relays.
+          </li>
+
+          <li>
+            Configured, parameterised, commissioned and troubleshot ABB
+            UNITROL 1020 and Leroy-Somer D700 automatic voltage regulators
+            (AVRs), generator excitation systems and Woodward 723/723PLUS
+            electronic governors, including voltage regulation, reactive
+            power control, engine speed regulation and actuator control.
+          </li>
+
+          <li>
+            Performed instrumentation calibration, loop checking, signal
+            verification, functional testing and troubleshooting of PT100
+            temperature sensors, pressure transmitters, speed sensors,
+            motor control circuits, industrial air compressors and
+            associated power-plant auxiliary control systems.
+          </li>
+
+          <li>
+            Provided electrical commissioning and technical support for
+            75 MW, 113 MW and 150 MW power-generation projects, including
+            installation verification, insulation resistance testing,
+            phase-sequence verification, functional testing, generator
+            breaker checks, fault rectification and plant start-up support,
+            applying HV/LV isolation and permit-to-work procedures.
+          </li>
+
+          <li>
+            Served as Electrical Technical Adviser for a 108 MW HFO power
+            plant, providing specialist support in complex electrical
+            fault diagnosis, preventive maintenance, equipment reliability,
+            technical recommendations and coordination with operations,
+            maintenance and customer teams to minimise unplanned downtime.
+          </li>
+
+        </ul>
+
+        <button
+          class="more-button"
+          type="button"
+          aria-controls="bergen-extra"
+          aria-expanded="true"
+          hidden>
+          Less…
+        </button>
+
+      </article>
 
 
-    <!-- 4. AGGREKO -->
+      <!-- 3. DANA ENGINEERS INTERNATIONAL -->
 
-    <article class="card">
+      <article class="card">
 
-      <div class="job-header">
+        <div class="job-header">
 
-        <div class="job-info">
-          <h2>Senior Electrical Engineer</h2>
+          <div class="job-info">
 
-          <p class="job-company">
-            <a class="company-link"
-               href="https://www.aggreko.com/en-ae"
-               target="_blank"
-               rel="noopener noreferrer"
-               title="Opens in a new tab">Aggreko International Power Plant</a>
-            | Bangladesh
-          </p>
+            <h2>Service Engineer</h2>
 
-          <div class="job-dates">
-            <p>July 2010–December 2013</p>
+            <p class="job-company">
+
+              <a class="company-link"
+                 href="https://www.danagrpbd.com/concern-details/dana-engineers-international-ltd"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Dana Engineers International Ltd
+              </a>
+
+              | Bangladesh
+
+            </p>
+
+            <div class="job-dates">
+              <p>January 2014–April 2015</p>
+            </div>
+
           </div>
+
+          <div class="company-logos">
+
+            <img
+              class="company-logo logo-dana"
+              src="dana-engineers.webp"
+              alt="Dana Engineers International Ltd">
+
+          </div>
+
         </div>
 
-        <div class="company-logos">
-          <img class="company-logo logo-aggreko"
-               src="aggreko.png"
-               alt="Aggreko">
+        <ul>
+
+          <li>
+            Maintained and troubleshot GE/Waukesha 1100 kW,
+            1250 kVA gas generators.
+          </li>
+
+          <li>
+            Worked with Siemens S7-300/1200, Allen-Bradley SLC 500,
+            WAGO, Delta and Schneider Electric PLC systems.
+          </li>
+
+        </ul>
+
+        <ul id="dana-extra">
+
+          <li>
+            Supported Siemens, DEIF and GE FANUC HMI/interface
+            controllers, including installation, commissioning
+            and operation.
+          </li>
+
+          <li>
+            Upgraded device programs to customer requirements and
+            commissioned new control-panel systems.
+          </li>
+
+          <li>
+            Performed basic troubleshooting and repair of electrical
+            control units and devices.
+          </li>
+
+        </ul>
+
+        <button
+          class="more-button"
+          type="button"
+          aria-controls="dana-extra"
+          aria-expanded="true"
+          hidden>
+          Less…
+        </button>
+
+      </article>
+
+
+      <!-- 4. AGGREKO -->
+
+      <article class="card">
+
+        <div class="job-header">
+
+          <div class="job-info">
+
+            <h2>Senior Electrical Engineer</h2>
+
+            <p class="job-company">
+
+              <a class="company-link"
+                 href="https://www.aggreko.com/en-ae"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Aggreko International Power Plant
+              </a>
+
+              | Bangladesh
+
+            </p>
+
+            <div class="job-dates">
+              <p>July 2010–December 2013</p>
+            </div>
+
+          </div>
+
+          <div class="company-logos">
+
+            <img
+              class="company-logo logo-aggreko"
+              src="aggreko.png"
+              alt="Aggreko">
+
+          </div>
+
         </div>
 
-      </div>
+        <ul>
 
-      <ul>
-        <li>
-          Maintained and repaired Cummins 1120 kW, 440 V power
-          generators in accordance with service-manual requirements.
-        </li>
-        <li>
-          Maintained and troubleshot ABB 0.4 kV/11 kV/33 kV
-          transformers, switchgear, ACBs, SF6 circuit breakers
-          and control panels.
-        </li>
-      </ul>
+          <li>
+            Maintained and repaired Cummins 1120 kW, 440 V power
+            generators in accordance with service-manual requirements.
+          </li>
 
-      <ul id="aggreko-extra">
-        <li>
-          Troubleshot Stamford and Leroy-Somer alternators, Cummins
-          gas engines and Perkins diesel generators.
-        </li>
-        <li>
-          Worked with site single-line diagrams (SLDs), SCADA,
-          generator/transformer control diagrams, electrical
-          isolation/energisation and permit-to-work processes.
-        </li>
-      </ul>
+          <li>
+            Maintained and troubleshot ABB 0.4 kV/11 kV/33 kV
+            transformers, switchgear, ACBs, SF6 circuit breakers
+            and control panels.
+          </li>
 
-      <button class="more-button"
-              type="button"
-              aria-controls="aggreko-extra"
-              aria-expanded="true"
-              hidden>Less…</button>
+        </ul>
 
-    </article>
+        <ul id="aggreko-extra">
+
+          <li>
+            Troubleshot Stamford and Leroy-Somer alternators, Cummins
+            gas engines and Perkins diesel generators.
+          </li>
+
+          <li>
+            Worked with site single-line diagrams (SLDs), SCADA,
+            generator/transformer control diagrams, electrical
+            isolation/energisation and permit-to-work processes.
+          </li>
+
+        </ul>
+
+        <button
+          class="more-button"
+          type="button"
+          aria-controls="aggreko-extra"
+          aria-expanded="true"
+          hidden>
+          Less…
+        </button>
+
+      </article>
 
 
-    <p class="back-link">
-      <a href="index.html">← Back to homepage</a>
-    </p>
+      <!-- BACK TO HOME -->
 
-  </main>
+      <p class="back-link">
+        <a href="index.html">← Back to homepage</a>
+      </p>
+
+    </main>
 
 
-  <!-- MORE / LESS AND PRINT SUPPORT -->
+    <!-- RIGHT COLUMN: CONTACT SIDEBAR -->
+
+    <!--
+      contact.js inserts the full Contact card here:
+
+      Email
+      Mobile
+      LinkedIn
+      Postal address
+      Google Map
+
+      The content below is a fallback if JavaScript cannot load.
+    -->
+
+    <aside
+      id="contact"
+      class="contact-sidebar"
+      aria-label="Contact information"
+      data-contact-sidebar>
+
+      <h2>Contact</h2>
+
+      <p>
+        <a href="mailto:didar.mist@gmail.com">
+          didar.mist@gmail.com
+        </a>
+      </p>
+
+    </aside>
+
+
+  </div>
+  <!-- END TWO-COLUMN LAYOUT -->
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Didarul Alam Shikder · Engineering Portfolio
+  </footer>
+
+
+  <!-- EXPERIENCE MORE / LESS BUTTONS -->
 
   <script>
     const experienceButtons = [
@@ -718,8 +861,15 @@
       if (!extra) return;
 
       extra.hidden = !expanded;
-      button.setAttribute("aria-expanded", String(expanded));
-      button.textContent = expanded ? "Less…" : "More…";
+
+      button.setAttribute(
+        "aria-expanded",
+        String(expanded)
+      );
+
+      button.textContent = expanded
+        ? "Less…"
+        : "More…";
     }
 
     experienceButtons.forEach(button => {
@@ -729,8 +879,10 @@
 
       if (!extra) return;
 
-      // Initially show only the first two experience points.
+      // Show the first two points by default.
       setExpanded(button, false);
+
+      // Display the button only when JavaScript is available.
       button.hidden = false;
 
       button.addEventListener("click", () => {
@@ -741,7 +893,9 @@
       });
     });
 
-    // Include all experience points when printing.
+
+    /* PRINT ALL EXPERIENCE POINTS */
+
     let previousPrintState = null;
 
     window.addEventListener("beforeprint", () => {
