@@ -119,7 +119,7 @@
     .card {
       min-width: 0;
       margin-bottom: 16px;
-      padding: 22px;
+      padding: 24px;
       background: #ffffff;
       border: 1px solid #dce4ed;
       border-radius: 12px;
@@ -129,8 +129,8 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: start;
-      gap: 12px 18px;
-      margin-bottom: 14px;
+      gap: 18px 28px;
+      margin-bottom: 18px;
     }
 
     .job-info {
@@ -161,7 +161,7 @@
     }
 
     /* ========================================
-       COMPANY LINKS AND LOGOS
+       COMPANY LINKS
     ======================================== */
 
     .company-link {
@@ -179,48 +179,65 @@
       text-decoration-color: #1765b5;
     }
 
+    /* ========================================
+       ENLARGED COMPANY LOGOS
+    ======================================== */
+
     .company-logos {
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 22px;
+      min-width: 0;
       max-width: 100%;
     }
 
     .company-logo {
       display: block;
+      flex: 0 1 auto;
       width: auto;
       height: auto;
       max-width: 100%;
       object-fit: contain;
     }
 
+    /* Matrix Security: enlarged from 145px */
+
     .logo-matrix {
-      width: 145px;
-      max-height: 60px;
+      width: 240px;
+      max-height: 120px;
     }
 
-    .logo-bergen {
-      width: 140px;
-      height: 60px;
-      padding: 6px;
-      background: #0b192e;
-      border-radius: 6px;
-    }
+    /* Rolls-Royce: enlarged from 39px */
 
     .logo-rolls-royce {
-      width: 39px;
-      height: 60px;
+      width: 85px;
+      max-height: 135px;
     }
+
+    /* Bergen Engines: enlarged from 140px */
+
+    .logo-bergen {
+      width: 220px;
+      height: 105px;
+      padding: 10px 14px;
+      background: #0b192e;
+      border-radius: 8px;
+    }
+
+    /* Dana Engineers: enlarged from 165px */
 
     .logo-dana {
-      width: 165px;
-      max-height: 60px;
+      width: 290px;
+      max-height: 125px;
     }
 
+    /* Aggreko: enlarged from 65px */
+
     .logo-aggreko {
-      width: 65px;
-      height: 65px;
+      width: 170px;
+      max-height: 170px;
     }
 
     /* ========================================
@@ -369,8 +386,19 @@
     }
 
     /* ========================================
-       MOBILE
+       TABLET AND MOBILE
     ======================================== */
+
+    @media (max-width: 800px) {
+      .job-header {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .company-logos {
+        justify-content: flex-start;
+      }
+    }
 
     @media (max-width: 650px) {
       nav {
@@ -389,14 +417,32 @@
         padding: 18px;
       }
 
-      .job-header {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
+      .company-logos {
+        gap: 16px;
       }
 
-      .company-logos {
-        justify-content: flex-start;
-        flex-wrap: wrap;
+      .logo-matrix {
+        width: 210px;
+      }
+
+      .logo-rolls-royce {
+        width: 70px;
+        max-height: 110px;
+      }
+
+      .logo-bergen {
+        width: 175px;
+        height: 85px;
+        padding: 8px 10px;
+      }
+
+      .logo-dana {
+        width: 250px;
+      }
+
+      .logo-aggreko {
+        width: 145px;
+        max-height: 145px;
       }
 
       .contact-footer {
@@ -446,7 +492,39 @@
       }
 
       .job-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px 18px;
         break-inside: avoid;
+      }
+
+      .company-logos {
+        justify-content: flex-end;
+        gap: 12px;
+      }
+
+      .logo-matrix {
+        width: 190px;
+      }
+
+      .logo-rolls-royce {
+        width: 60px;
+        max-height: 95px;
+      }
+
+      .logo-bergen {
+        width: 155px;
+        height: 75px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .logo-dana {
+        width: 220px;
+      }
+
+      .logo-aggreko {
+        width: 120px;
+        max-height: 120px;
       }
 
       .company-link {
@@ -495,7 +573,7 @@
       <a href="projects.html">Projects</a>
       <a href="skills.html">Skills</a>
       <a href="education.html">Education</a>
-      <a href="index.html#documents">Documents</a>
+      <a href="documents.html">Documents</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -518,8 +596,8 @@
     <article class="card">
 
       <div class="job-header">
-        <div class="job-info">
 
+        <div class="job-info">
           <h2>Monitoring Intelligence Centre Operator</h2>
 
           <p class="job-company">
@@ -534,7 +612,6 @@
           <div class="job-dates">
             <p>July 2026–Present</p>
           </div>
-
         </div>
 
         <div class="company-logos">
@@ -543,6 +620,7 @@
             src="matrix.png"
             alt="Matrix Security">
         </div>
+
       </div>
 
       <ul>
@@ -579,13 +657,13 @@
 
     </article>
 
-    <!-- BERGEN ENGINES -->
+    <!-- ROLLS-ROYCE / BERGEN ENGINES -->
 
     <article class="card">
 
       <div class="job-header">
-        <div class="job-info">
 
+        <div class="job-info">
           <h2>Senior Field Service Engineer</h2>
 
           <p class="job-company">
@@ -616,20 +694,22 @@
               January 2022–June 2025
             </p>
           </div>
-
         </div>
 
-        <div class="company-logos">
-          <img
-            class="company-logo logo-bergen"
-            src="bergen.svg"
-            alt="Bergen Engines">
+        <!-- Rolls-Royce first, Bergen Engines second -->
 
+        <div class="company-logos">
           <img
             class="company-logo logo-rolls-royce"
             src="rolls-royce.svg"
             alt="Rolls-Royce">
+
+          <img
+            class="company-logo logo-bergen"
+            src="bergen.svg"
+            alt="Bergen Engines">
         </div>
+
       </div>
 
       <ul>
@@ -730,8 +810,8 @@
     <article class="card">
 
       <div class="job-header">
-        <div class="job-info">
 
+        <div class="job-info">
           <h2>Service Engineer</h2>
 
           <p class="job-company">
@@ -746,7 +826,6 @@
           <div class="job-dates">
             <p>January 2014–April 2015</p>
           </div>
-
         </div>
 
         <div class="company-logos">
@@ -755,6 +834,7 @@
             src="dana-engineers.webp"
             alt="Dana Engineers International Ltd">
         </div>
+
       </div>
 
       <ul>
@@ -801,8 +881,8 @@
     <article class="card">
 
       <div class="job-header">
-        <div class="job-info">
 
+        <div class="job-info">
           <h2>Senior Electrical Engineer</h2>
 
           <p class="job-company">
@@ -817,7 +897,6 @@
           <div class="job-dates">
             <p>July 2010–December 2013</p>
           </div>
-
         </div>
 
         <div class="company-logos">
@@ -826,6 +905,7 @@
             src="aggreko.png"
             alt="Aggreko">
         </div>
+
       </div>
 
       <ul>
@@ -898,7 +978,9 @@
             <span class="contact-label">Email</span>
             <a
               class="contact-value"
-              href="mailto:didar.mist@gmail.com">didar.mist@gmail.com</a>
+              href="mailto:didar.mist@gmail.com">
+              didar.mist@gmail.com
+            </a>
           </div>
         </div>
 
@@ -932,7 +1014,9 @@
             <span class="contact-label">Mobile</span>
             <a
               class="contact-value"
-              href="tel:+64277778914">027 777 8914</a>
+              href="tel:+64277778914">
+              027 777 8914
+            </a>
           </div>
         </div>
 
@@ -956,12 +1040,12 @@
           <div class="contact-details">
             <span class="contact-label">LinkedIn</span>
             <a
-  class="contact-value"
-  href="https://www.linkedin.com/in/didarmist"
-  target="_blank"
-  rel="noopener noreferrer">
-  View professional profile
-</a>
+              class="contact-value"
+              href="https://www.linkedin.com/in/didarmist"
+              target="_blank"
+              rel="noopener noreferrer">
+              View professional profile
+            </a>
           </div>
         </div>
 
@@ -993,7 +1077,6 @@
         </div>
 
       </address>
-
     </div>
   </section>
 
@@ -1003,7 +1086,7 @@
     © 2026 Didarul Alam Shikder · Engineering Portfolio
   </footer>
 
-  <!-- MORE / LESS FUNCTIONALITY -->
+  <!-- MORE / LESS AND PRINT FUNCTIONALITY -->
 
   <script>
     (() => {
