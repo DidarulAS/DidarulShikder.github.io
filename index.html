@@ -532,6 +532,39 @@
       }
     }
 
+
+    /* COMPACT CONTACT AND MESSAGE SECTION */
+    .contact-panel { padding: 24px; }
+    .contact-panel h2, .contact-panel .message-area h3 {
+      font-size: 24px; font-weight: 600; color: #102a47;
+      letter-spacing: -0.3px; line-height: 1.2; margin: 0 0 18px;
+    }
+    .contact-grid { gap: 18px 28px; }
+    .contact-item { gap: 10px; }
+    .contact-icon { flex: 0 0 34px; width: 34px; height: 34px; padding: 8px; border-radius: 8px; }
+    .contact-label, .message-form label {
+      font-size: 15px; font-weight: 600; letter-spacing: normal;
+      line-height: 1.4; margin: 0 0 3px;
+    }
+    .contact-value { font-size: 14px; font-weight: 400; line-height: 1.5; }
+    .message-area { margin-top: 22px; padding-top: 22px; }
+    .message-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; font-size: 14px; }
+    .message-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .message-field.full-width, .message-note, .message-form button { grid-column: 1 / -1; }
+    .message-form input, .message-form textarea {
+      font: 400 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 8px 12px; margin: 0;
+    }
+    .message-form input { height: 38px; }
+    .message-form textarea { height: 100px; min-height: 100px; resize: vertical; }
+    .message-note { font-size: 13px; line-height: 1.5; margin: 0; }
+    .message-form button { font-size: 14px; font-weight: 600; padding: 9px 16px; line-height: 1.5; }
+    @media (max-width: 650px) {
+      .contact-panel { padding: 18px; }
+      .contact-grid { gap: 16px; }
+      .message-form { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 
@@ -1014,7 +1047,8 @@
             action="https://formspree.io/f/xkjrlqzg"
             method="POST">
 
-            <label for="message-name">Name</label>
+            <div class="message-field">
+              <label for="message-name">Name</label>
 
             <input
               id="message-name"
@@ -1022,8 +1056,10 @@
               name="name"
               autocomplete="name"
               placeholder="Your name">
+            </div>
 
-            <label for="message-contact">
+            <div class="message-field">
+              <label for="message-contact">
               Email / Mobile number
             </label>
 
@@ -1032,14 +1068,17 @@
               type="text"
               name="contact"
               placeholder="Your email address or mobile number">
+            </div>
 
-            <label for="message-text">Message</label>
+            <div class="message-field full-width">
+              <label for="message-text">Message</label>
 
             <textarea
               id="message-text"
               name="message"
               rows="6"
               placeholder="Write your message here..."></textarea>
+            </div>
 
             <p class="message-note">
               All fields are optional. Messages are processed by Formspree.
