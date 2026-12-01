@@ -45,11 +45,14 @@
 
     h2 {
       font-size: 30px;
+      font-weight: 700;
       color: #102a47;
       margin-top: 0;
     }
 
     h3 {
+      font-size: 20px;
+      font-weight: 600;
       margin: 0 0 8px;
       color: #173b60;
     }
@@ -87,6 +90,8 @@
     }
 
     nav strong {
+      font-size: 16px;
+      font-weight: 700;
       margin-right: auto;
     }
 
@@ -97,6 +102,8 @@
     }
 
     nav a {
+      font-size: 16px;
+      font-weight: 400;
       text-decoration: none;
     }
 
@@ -148,6 +155,8 @@
       border-radius: 7px;
       text-decoration: none;
       margin-top: 12px;
+      font-size: 16px;
+      font-weight: 600;
     }
 
     .button:hover {
@@ -176,6 +185,7 @@
       margin-top: 12px;
       text-decoration: none;
       font: inherit;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.2s ease,
                   border-color 0.2s ease;
@@ -222,14 +232,14 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 600;
     }
 
     .status-description {
       display: block;
       margin-top: 5px;
-      font-size: 14px;
+      font-size: 16px;
       color: #b8d9ff;
     }
 
@@ -447,6 +457,8 @@
     /* FOOTER */
 
     footer {
+      font-size: 14px;
+      font-weight: 400;
       text-align: center;
       padding: 25px;
     }
@@ -536,35 +548,49 @@
     /* COMPACT CONTACT AND MESSAGE SECTION */
     .contact-panel { padding: 24px; }
     .contact-panel h2, .contact-panel .message-area h3 {
-      font-size: 24px; font-weight: 600; color: #102a47;
+      font-size: 30px; font-weight: 700; color: #102a47;
       letter-spacing: -0.3px; line-height: 1.2; margin: 0 0 18px;
     }
     .contact-grid { gap: 18px 28px; }
     .contact-item { gap: 10px; }
     .contact-icon { flex: 0 0 34px; width: 34px; height: 34px; padding: 8px; border-radius: 8px; }
     .contact-label, .message-form label {
-      font-size: 15px; font-weight: 600; letter-spacing: normal;
+      font-size: 16px; font-weight: 600; letter-spacing: normal;
       line-height: 1.4; margin: 0 0 3px;
     }
-    .contact-value { font-size: 14px; font-weight: 400; line-height: 1.5; }
+    .contact-value { font-size: 16px; font-weight: 400; line-height: 1.5; }
     .message-area { margin-top: 22px; padding-top: 22px; }
-    .message-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; font-size: 14px; }
+    .message-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; font-size: 16px; }
     .message-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
     .message-field.full-width, .message-note, .message-form button { grid-column: 1 / -1; }
     .message-form input, .message-form textarea {
-      font: 400 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 400 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       padding: 8px 12px; margin: 0;
     }
-    .message-form input { height: 38px; }
+    .message-form input { min-height: 42px; }
     .message-form textarea { height: 100px; min-height: 100px; resize: vertical; }
-    .message-note { font-size: 13px; line-height: 1.5; margin: 0; }
-    .message-form button { font-size: 14px; font-weight: 600; padding: 9px 16px; line-height: 1.5; }
+    .message-note { font-size: 16px; line-height: 1.5; margin: 0; }
+    .message-form button { font-size: 16px; font-weight: 600; padding: 9px 16px; line-height: 1.5; }
     @media (max-width: 650px) {
       .contact-panel { padding: 18px; }
       .contact-grid { gap: 16px; }
       .message-form { grid-template-columns: 1fr; }
     }
 
+  
+    /* Align home section headings and text with card interiors. */
+    main > section:not(.contact-footer) > h2,
+    #about > p,
+    .projects-link { padding-inline: 25px; }
+    main > section:not(.contact-footer) { padding-block: 24px; }
+    .card p:last-child { margin-bottom: 0; }
+    .status-description:empty { display: none; }
+    @media (max-width: 650px) {
+      .card { padding: 18px; }
+      main > section:not(.contact-footer) > h2,
+      #about > p,
+      .projects-link { padding-inline: 19px; }
+    }
   </style>
 </head>
 
