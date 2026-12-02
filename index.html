@@ -597,7 +597,7 @@
     .hero { padding-block: 48px 56px; }
     .highlight-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
     .highlight-card { background:#fff; border:1px solid #dce4ed; border-radius:10px; padding:20px 14px; text-align:center; }
-    .highlight-card strong { display:block; color:#1765b5; font-size:30px; font-weight:600; line-height:1.2; margin-bottom:8px; }
+    .highlight-card strong { white-space:nowrap; display:block; color:#1765b5; font-size:30px; font-weight:600; line-height:1.2; margin-bottom:8px; }
     .highlight-card span { display:block; font-size:16px; line-height:1.45; }
     .strength-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 28px; padding:0 25px; }
     .strength { display:flex; align-items:flex-start; gap:12px; }
@@ -613,7 +613,7 @@
     .portfolio-card:hover .explore { text-decoration:underline; }
     main > section:not(.contact-footer) > h2 { margin-bottom:16px; line-height:1.25; }
     @media(max-width:850px) { .highlight-grid,.portfolio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:650px) { .hero { padding-block:32px; } .strength-grid { grid-template-columns:1fr; padding-inline:19px; } .portfolio-grid { grid-template-columns:1fr; } .highlight-card { padding:16px 10px; } .highlight-card strong { font-size:26px; } }
+    @media(max-width:650px) { .hero { padding-block:32px; } .strength-grid { grid-template-columns:1fr; padding-inline:19px; } .portfolio-grid { grid-template-columns:1fr; } .highlight-card { padding:16px 10px; } .highlight-card strong { font-size:clamp(18px, 4.5vw, 26px); } }
     @media(prefers-reduced-motion:reduce) { .portfolio-card { transition:none; } }
     @media print { header,footer { background:white; color:#102a47; } header a,nav a,nav a[aria-current="page"],.hero .actions a,.hero .actions button { color:#1765b5; } .hero { padding-block:20px; } .highlight-card,.portfolio-card,.strength { break-inside:avoid; } .message-area { display:none; } }
   
@@ -750,10 +750,10 @@
     <!-- CAREER HIGHLIGHTS -->
     <section id="highlights" aria-label="Career highlights">
       <div class="highlight-grid">
-        <div class="highlight-card"><strong>14</strong><span>Years of Hands-on working experience</span></div>
-        <div class="highlight-card"><strong>155 MW</strong><span>Largest plant project worked</span></div>
-        <div class="highlight-card"><strong>33 kV</strong><span>HV systems experience</span></div>
-        <div class="highlight-card"><strong>Level 9</strong><span>NZQA-assessed engineering qualification</span></div>
+        <div class="highlight-card"><strong>14</strong><span>Years of Industrial Electrical Engineering Experience</span></div>
+        <div class="highlight-card"><strong>Hands-on</strong><span>Installation, Maintenance, Commissioning &amp; Fault Finding</span></div>
+        <div class="highlight-card"><strong>Automation</strong><span>PLC, SCADA, Control, Switchgear &amp; Protection</span></div>
+        <div class="highlight-card"><strong>Level 9</strong><span>NZQA-Assessed Engineering Qualification</span></div>
       </div>
     </section>
     <section id="about" aria-labelledby="profile-heading">
