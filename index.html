@@ -616,6 +616,16 @@
     @media(max-width:650px) { .hero { padding-block:32px; } .strength-grid { grid-template-columns:1fr; padding-inline:19px; } .portfolio-grid { grid-template-columns:1fr; } .highlight-card { padding:16px 10px; } .highlight-card strong { font-size:26px; } }
     @media(prefers-reduced-motion:reduce) { .portfolio-card { transition:none; } }
     @media print { header,footer { background:white; color:#102a47; } header a,nav a,nav a[aria-current="page"],.hero .actions a,.hero .actions button { color:#1765b5; } .hero { padding-block:20px; } .highlight-card,.portfolio-card,.strength { break-inside:avoid; } .message-area { display:none; } }
+  
+    /* Compact portfolio cards */
+    #portfolio .portfolio-grid { gap: 15px; }
+    #portfolio .portfolio-card { padding: 20px; line-height: 1.5; }
+    #portfolio .portfolio-card svg { width: 26px; height: 26px; margin-bottom: 8px; }
+    #portfolio .portfolio-card h3 { font-size: 20px; margin: 0 0 6px; }
+    #portfolio .portfolio-card p { font-size: 15px; margin: 0 0 10px; }
+    #portfolio .explore { font-size: 15px; }
+    #portfolio > h2 { font-size: 28px; margin-bottom: 14px; padding-inline: 20px; }
+    @media (max-width: 650px) { #portfolio .portfolio-card { padding: 16px; } #portfolio > h2 { padding-inline: 16px; } }
   </style>
 </head>
 
@@ -635,7 +645,7 @@
       <a href="skills.html">Skills</a>
       <a href="education.html">Education</a>
       <a href="training.html">Training</a>
-      <a href="documents.html">Employment Information</a>
+      <a href="documents.html">Employment FAQ</a>
       <a href="index.html#contact">Contact</a>
 
     </nav>
@@ -765,7 +775,7 @@
         <a class="portfolio-card card" href="skills.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><h3>Technical Skills</h3><p>Electrical systems, automation and engineering software.</p><span class="explore">Explore <span aria-hidden="true">→</span></span></a>
         <a class="portfolio-card card" href="education.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg><h3>Education</h3><p>Academic qualifications and NZQA recognition.</p><span class="explore">Explore <span aria-hidden="true">→</span></span></a>
         <a class="portfolio-card card" href="training.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg><h3>Training</h3><p>Technical training and professional development.</p><span class="explore">Explore <span aria-hidden="true">→</span></span></a>
-        <a class="portfolio-card card" href="documents.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4h7l3 3h8v13H3zM3 10h18"/></svg><h3>Employment Info</h3><p>CV, employment information and supporting resources.</p><span class="explore">Explore <span aria-hidden="true">→</span></span></a>
+        <a class="portfolio-card card" href="documents.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4h7l3 3h8v13H3zM3 10h18"/></svg><h3>Employment FAQ</h3><p>Key employment information and answers to frequently asked employer questions.</p><span class="explore">Explore <span aria-hidden="true">→</span></span></a>
       </div>
     </section>
 
